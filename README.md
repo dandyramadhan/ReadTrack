@@ -32,9 +32,3 @@ Aplikasi berbasis web untuk mencatat koleksi buku, memantau progres halaman yang
 * **Kolaborasi & Version Control:** Git & GitHub
 
 ---
-
-## 🚀 Cara Menjalankan Secara Lokal
-
-1. **Clone repository ini** ke dalam direktori web server lokal (`htdocs` pada XAMPP atau `www` pada Laragon):
-   ```bash
-   git clone [https://github.com/dandyramadhan/kel4_RPL_R7P.git](https://github.com/dandyramadhan/kel4_RPL_R7P.git)
