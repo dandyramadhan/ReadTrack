@@ -1,1 +1,10 @@
-app/config/config.php
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.db
+
+# React / Node
+frontend/node_modules/
+frontend/dist/
+.env
