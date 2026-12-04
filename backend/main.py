@@ -6,15 +6,39 @@ import hmac
 import os
 import secrets
 import time
+import uuid
 from contextlib import asynccontextmanager
+from datetime import datetime
+from pathlib import Path
+from typing import List, Optional
 
-from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi import (
+    Depends,
+    FastAPI,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    UploadFile,
+    status,
+)
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from database import get_db, init_db
-from models import User
-from schemas import TokenResponse, UserLogin, UserOut, UserRegister
+from models import Book, ReadingProgress, User, wibnow
+from schemas import (
+    BookOut,
+    DashboardSummary,
+    ProgressUpdate,
+    ReadingProgressOut,
+    TokenResponse,
+    UserLogin,
+    UserOut,
+    UserRegister,
+)
 
 # ---------------------------------------------------------------------------
 # Konfigurasi autentikasi sederhana (tanpa dependency tambahan)
@@ -22,6 +46,41 @@ from schemas import TokenResponse, UserLogin, UserOut, UserRegister
 SECRET_KEY = os.getenv("READTRACK_SECRET_KEY", "readtrack-dev-secret-key-change-me")
 TOKEN_TTL_SECONDS = 7 * 24 * 60 * 60  # 7 hari
 PBKDF2_ITERATIONS = 260_000
+
+# ---------------------------------------------------------------------------
+# Konfigurasi penyimpanan file cover
+# ---------------------------------------------------------------------------
+BASE_DIR = Path(__file__).resolve().parent
+UPLOAD_DIR = BASE_DIR / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+ALLOWED_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp"}
+CONTENT_TYPE_EXTENSIONS = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png",
+    "image/gif": ".gif",
+    "image/webp": ".webp",
+    "image/bmp": ".bmp",
+}
+VALID_STATUSES = {"Belum Dibaca", "Sedang Dibaca", "Selesai Dibaca"}
+VALID_CATEGORIES = {"Self-Help", "Fiction", "History", "Technology", "General"}
+
+# Setiap 500 halaman terbaca menaikkan satu level.
+PAGES_PER_LEVEL = 500
+
+
+def reading_level(total_pages_read: int) -> int:
+    """Menghitung level membaca berdasarkan akumulasi halaman."""
+    return max(total_pages_read, 0) // PAGES_PER_LEVEL + 1
+
+
+def reading_level_title(level: int) -> str:
+    """Predikat level yang ditampilkan di profil dan dashboard."""
+    if level <= 2:
+        return "Pembaca Pemula"
+    if level <= 5:
+        return "Pembaca Aktif"
+    return "Pembaca Setia"
 
 
 def hash_password(password: str) -> str:
@@ -82,11 +141,67 @@ def decode_access_token(token: str) -> int:
 
 
 # ---------------------------------------------------------------------------
+# Helper buku & file cover
+# ---------------------------------------------------------------------------
+def get_book_or_404(db: Session, book_id: int) -> Book:
+    """Mengambil buku berdasarkan id atau memunculkan HTTPException 404."""
+    book = db.query(Book).filter(Book.id == book_id).first()
+    if book is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Buku tidak ditemukan",
+        )
+    return book
+
+
+async def save_cover(file: Optional[UploadFile]) -> Optional[str]:
+    """Menyimpan file cover dengan nama unik dan mengembalikan path relatifnya."""
+    if file is None or not file.filename:
+        return None
+
+    content_type = (file.content_type or "").lower()
+    if not content_type.startswith("image/"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="File cover harus berupa gambar",
+        )
+
+    suffix = Path(file.filename).suffix.lower()
+    if suffix not in ALLOWED_IMAGE_EXTENSIONS:
+        suffix = CONTENT_TYPE_EXTENSIONS.get(content_type, ".jpg")
+
+    contents = await file.read()
+    if not contents:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="File cover kosong",
+        )
+
+    filename = f"{uuid.uuid4().hex}{suffix}"
+    (UPLOAD_DIR / filename).write_bytes(contents)
+    return f"/uploads/{filename}"
+
+
+def delete_cover(cover_path: Optional[str]) -> None:
+    """Menghapus file cover lokal jika ada (abaikan bila file tidak ditemukan)."""
+    if not cover_path:
+        return
+    target = UPLOAD_DIR / Path(cover_path).name
+    try:
+        if target.is_file():
+            target.unlink()
+    except OSError:
+        # Kegagalan menghapus file tidak boleh menggagalkan operasi database.
+        pass
+
+
+# ---------------------------------------------------------------------------
 # Aplikasi FastAPI
 # ---------------------------------------------------------------------------
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Pastikan tabel database dibuat saat server pertama kali dijalankan."""
+    """Pastikan tabel database dan folder upload tersedia saat startup."""
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     init_db()
     yield
 
@@ -106,24 +221,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
+
 
 @app.get("/")
 def root():
     return {"message": "ReadTrack API aktif", "docs": "/docs"}
 
 
+# ---------------------------------------------------------------------------
+# Autentikasi
+# ---------------------------------------------------------------------------
 @app.post("/register", response_model=UserOut, status_code=status.HTTP_201_CREATED)
 def register(payload: UserRegister, db: Session = Depends(get_db)):
-    """Mendaftarkan akun baru dengan username unik."""
-    existing = db.query(User).filter(User.username == payload.username).first()
+    """Mendaftarkan akun baru dengan nama lengkap dan email unik."""
+    existing = db.query(User).filter(User.email == payload.email).first()
     if existing is not None:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Username sudah digunakan",
+            detail="Email sudah terdaftar",
         )
 
     user = User(
-        username=payload.username,
+        full_name=payload.full_name,
+        email=payload.email,
         password_hash=hash_password(payload.password),
     )
     db.add(user)
@@ -134,12 +255,12 @@ def register(payload: UserRegister, db: Session = Depends(get_db)):
 
 @app.post("/login", response_model=TokenResponse)
 def login(payload: UserLogin, db: Session = Depends(get_db)):
-    """Memverifikasi kredensial dan mengembalikan access token."""
-    user = db.query(User).filter(User.username == payload.username).first()
+    """Memverifikasi kredensial email dan mengembalikan access token."""
+    user = db.query(User).filter(User.email == payload.email).first()
     if user is None or not verify_password(payload.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Username atau password salah",
+            detail="Email atau password salah",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
@@ -147,4 +268,305 @@ def login(payload: UserLogin, db: Session = Depends(get_db)):
         access_token=create_access_token(user.id),
         token_type="bearer",
         user=UserOut.model_validate(user),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Manajemen buku
+# ---------------------------------------------------------------------------
+@app.get("/books/{user_id}", response_model=List[BookOut])
+def list_books(
+    user_id: int,
+    search: Optional[str] = Query(default=None, description="Cari pada judul atau penulis"),
+    book_status: Optional[str] = Query(default=None, alias="status"),
+    category: Optional[str] = Query(default=None, description="Filter kategori buku"),
+    db: Session = Depends(get_db),
+):
+    """Mengambil daftar buku milik user, dapat difilter judul/penulis, status, dan kategori."""
+    if book_status is not None and book_status not in VALID_STATUSES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Status harus salah satu dari: Belum Dibaca, Sedang Dibaca, Selesai Dibaca",
+        )
+    if category is not None and category not in VALID_CATEGORIES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Kategori tidak valid",
+        )
+
+    query = db.query(Book).filter(Book.user_id == user_id)
+
+    if search:
+        keyword = f"%{search.strip()}%"
+        query = query.filter(
+            or_(Book.title.ilike(keyword), Book.author.ilike(keyword))
+        )
+
+    if book_status is not None:
+        query = query.filter(Book.status == book_status)
+
+    if category is not None:
+        query = query.filter(Book.category == category)
+
+    books = query.order_by(Book.id.desc()).all()
+    return books
+
+
+@app.post("/books", response_model=BookOut, status_code=status.HTTP_201_CREATED)
+async def create_book(
+    user_id: int = Form(...),
+    title: str = Form(...),
+    total_pages: int = Form(...),
+    author: str = Form(default=""),
+    category: str = Form(default="General"),
+    cover_image: Optional[UploadFile] = File(default=None),
+    db: Session = Depends(get_db),
+):
+    """Menambah buku baru beserta cover opsional."""
+    owner = db.query(User).filter(User.id == user_id).first()
+    if owner is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User tidak ditemukan",
+        )
+
+    title = title.strip()
+    if not title:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Judul buku tidak boleh kosong",
+        )
+    if total_pages <= 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Total halaman harus lebih dari 0",
+        )
+    if category not in VALID_CATEGORIES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Kategori tidak valid",
+        )
+
+    cover_path = await save_cover(cover_image)
+
+    book = Book(
+        user_id=user_id,
+        title=title,
+        author=author.strip(),
+        category=category,
+        total_pages=total_pages,
+        current_page=0,
+        status="Belum Dibaca",
+        cover_image=cover_path,
+    )
+    db.add(book)
+    db.commit()
+    db.refresh(book)
+    return book
+
+
+@app.put("/books/{book_id}", response_model=BookOut)
+async def update_book(
+    book_id: int,
+    title: Optional[str] = Form(default=None),
+    author: Optional[str] = Form(default=None),
+    category: Optional[str] = Form(default=None),
+    total_pages: Optional[int] = Form(default=None),
+    cover_image: Optional[UploadFile] = File(default=None),
+    db: Session = Depends(get_db),
+):
+    """Mengubah informasi buku, termasuk mengganti cover bila diunggah."""
+    book = get_book_or_404(db, book_id)
+
+    if title is not None:
+        title = title.strip()
+        if not title:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Judul buku tidak boleh kosong",
+            )
+        book.title = title
+
+    if author is not None:
+        book.author = author.strip()
+
+    if category is not None:
+        if category not in VALID_CATEGORIES:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Kategori tidak valid",
+            )
+        book.category = category
+
+    if total_pages is not None:
+        if total_pages <= 0:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Total halaman harus lebih dari 0",
+            )
+        if total_pages < book.current_page:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Total halaman tidak boleh lebih kecil dari halaman saat ini",
+            )
+        book.total_pages = total_pages
+
+    new_cover = await save_cover(cover_image)
+    if new_cover is not None:
+        old_cover = book.cover_image
+        book.cover_image = new_cover
+        delete_cover(old_cover)
+
+    db.commit()
+    db.refresh(book)
+    return book
+
+
+@app.delete("/books/{book_id}")
+def delete_book(book_id: int, db: Session = Depends(get_db)):
+    """Menghapus buku, riwayat progres, dan file cover lokalnya."""
+    book = get_book_or_404(db, book_id)
+    cover_path = book.cover_image
+
+    db.delete(book)
+    db.commit()
+    delete_cover(cover_path)
+
+    return {"detail": "Buku berhasil dihapus"}
+
+
+# ---------------------------------------------------------------------------
+# Progres membaca & riwayat
+# ---------------------------------------------------------------------------
+@app.patch("/books/{book_id}/progress", response_model=BookOut)
+def update_progress(
+    book_id: int,
+    payload: ProgressUpdate,
+    db: Session = Depends(get_db),
+):
+    """Memperbarui halaman baca terkini dan mencatat riwayatnya."""
+    book = get_book_or_404(db, book_id)
+
+    if payload.current_page < 0 or payload.current_page > book.total_pages:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Halaman harus berada di antara 0 dan {book.total_pages}",
+        )
+
+    previous_page = book.current_page
+    new_page = payload.current_page
+    now = wibnow()
+
+    book.current_page = new_page
+
+    if new_page == 0:
+        book.status = "Belum Dibaca"
+        book.start_date = None
+        book.finish_date = None
+    else:
+        if book.start_date is None:
+            book.start_date = now
+        if new_page >= book.total_pages:
+            book.status = "Selesai Dibaca"
+            if book.finish_date is None:
+                book.finish_date = now
+        else:
+            book.status = "Sedang Dibaca"
+            book.finish_date = None
+
+    entry = ReadingProgress(
+        book_id=book.id,
+        pages_read=new_page - previous_page,
+        notes=payload.notes,
+        logged_at=now,
+    )
+    db.add(entry)
+    db.commit()
+    db.refresh(book)
+    return book
+
+
+@app.get("/books/{book_id}/history", response_model=List[ReadingProgressOut])
+def book_history(book_id: int, db: Session = Depends(get_db)):
+    """Mengambil riwayat pembaruan progres sebuah buku, terbaru lebih dahulu."""
+    get_book_or_404(db, book_id)
+
+    return (
+        db.query(ReadingProgress)
+        .filter(ReadingProgress.book_id == book_id)
+        .order_by(ReadingProgress.logged_at.desc(), ReadingProgress.id.desc())
+        .all()
+    )
+
+
+# ---------------------------------------------------------------------------
+# Dashboard
+# ---------------------------------------------------------------------------
+@app.get("/dashboard/{user_id}", response_model=DashboardSummary)
+def dashboard(user_id: int, db: Session = Depends(get_db)):
+    """Mengembalikan statistik ringkas koleksi buku seorang user."""
+    now = wibnow()
+    month_start = datetime(now.year, now.month, 1)
+    if now.month == 12:
+        next_month_start = datetime(now.year + 1, 1, 1)
+    else:
+        next_month_start = datetime(now.year, now.month + 1, 1)
+
+    base_query = db.query(Book).filter(Book.user_id == user_id)
+
+    total_books = base_query.count()
+    belum_dibaca = base_query.filter(Book.status == "Belum Dibaca").count()
+    sedang_dibaca = base_query.filter(Book.status == "Sedang Dibaca").count()
+    selesai_dibaca = base_query.filter(Book.status == "Selesai Dibaca").count()
+
+    total_pages_read = (
+        db.query(func.coalesce(func.sum(Book.current_page), 0))
+        .filter(Book.user_id == user_id)
+        .scalar()
+        or 0
+    )
+    total_pages_read = int(total_pages_read)
+
+    books_this_month = base_query.filter(
+        Book.status == "Selesai Dibaca",
+        Book.finish_date.isnot(None),
+        Book.finish_date >= month_start,
+        Book.finish_date < next_month_start,
+    ).count()
+
+    # "Terakhir Dibaca" diambil dari buku dengan pembaruan progres paling baru,
+    # lalu fallback ke buku yang paling baru mulai dibaca.
+    last_entry = (
+        db.query(ReadingProgress)
+        .join(Book, ReadingProgress.book_id == Book.id)
+        .filter(Book.user_id == user_id)
+        .order_by(ReadingProgress.logged_at.desc(), ReadingProgress.id.desc())
+        .first()
+    )
+    last_read = db.get(Book, last_entry.book_id) if last_entry is not None else None
+    if last_read is None:
+        last_read = (
+            db.query(Book)
+            .filter(Book.user_id == user_id, Book.start_date.isnot(None))
+            .order_by(Book.start_date.desc(), Book.id.desc())
+            .first()
+        )
+
+    completion_percentage = (
+        round((selesai_dibaca / total_books) * 100, 1) if total_books > 0 else 0.0
+    )
+    level = reading_level(total_pages_read)
+
+    return DashboardSummary(
+        total_books=total_books,
+        belum_dibaca=belum_dibaca,
+        sedang_dibaca=sedang_dibaca,
+        selesai_dibaca=selesai_dibaca,
+        total_pages_read=total_pages_read,
+        level=level,
+        level_title=reading_level_title(level),
+        completion_percentage=completion_percentage,
+        remaining_books=max(total_books - selesai_dibaca, 0),
+        books_this_month=books_this_month,
+        last_read=last_read,
     )

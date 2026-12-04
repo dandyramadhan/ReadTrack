@@ -6,24 +6,29 @@ Tabel:
 - ReadingProgress  : riwayat pembaruan halaman baca pada sebuah buku
 """
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
 
 from database import Base
 
+# Waktu Indonesia Barat (UTC+7). Indonesia tidak menerapkan DST sehingga
+# offset tetap aman dipakai tanpa dependency tambahan seperti tzdata.
+WIB = timezone(timedelta(hours=7), "WIB")
 
-def utcnow() -> datetime:
-    """Waktu UTC tanpa timezone agar konsisten saat disimpan di SQLite."""
-    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+def wibnow() -> datetime:
+    """Waktu WIB tanpa timezone agar konsisten saat disimpan di SQLite."""
+    return datetime.now(WIB).replace(tzinfo=None)
 
 
 class User(Base):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
-    username = Column(String(50), unique=True, nullable=False, index=True)
+    full_name = Column(String(100), nullable=False)
+    email = Column(String(255), unique=True, nullable=False, index=True)
     password_hash = Column(String(255), nullable=False)
 
     books = relationship(
@@ -45,9 +50,11 @@ class Book(Base):
     )
     title = Column(String(200), nullable=False)
     author = Column(String(150), nullable=False, default="")
+    category = Column(String(50), nullable=False, default="General")
     total_pages = Column(Integer, nullable=False, default=0)
     current_page = Column(Integer, nullable=False, default=0)
-    status = Column(String(30), nullable=False, default="Belum")
+    status = Column(String(30), nullable=False, default="Belum Dibaca")
+    cover_image = Column(String(255), nullable=True)
     start_date = Column(DateTime, nullable=True)
     finish_date = Column(DateTime, nullable=True)
 
@@ -71,7 +78,7 @@ class ReadingProgress(Base):
         index=True,
     )
     pages_read = Column(Integer, nullable=False, default=0)
-    notes = Column(Text, nullable=True)
-    logged_at = Column(DateTime, nullable=False, default=utcnow)
+    notes = Column(String(1000), nullable=True)
+    logged_at = Column(DateTime, nullable=False, default=wibnow)
 
     book = relationship("Book", back_populates="progress_entries")

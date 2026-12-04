@@ -1,0 +1,98 @@
+.book-cover {
+  position: relative;
+  flex-shrink: 0;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #475569;
+  color: #ffffff;
+  box-shadow:
+    inset 6px 0 9px -6px rgba(0, 0, 0, 0.5),
+    0 6px 14px rgba(31, 41, 55, 0.16);
+}
+
+.book-cover--sm {
+  width: 72px;
+  --cover-padding: 7px;
+  --cover-title-size: 9px;
+  --cover-bookmark: 13px;
+}
+
+.book-cover--md {
+  width: 100px;
+  --cover-padding: 9px;
+  --cover-title-size: 11px;
+  --cover-bookmark: 16px;
+}
+
+.book-cover--lg {
+  width: 140px;
+  --cover-padding: 12px;
+  --cover-title-size: 14px;
+  --cover-bookmark: 20px;
+}
+
+/* Sampul dari file upload */
+.book-cover--image {
+  background: #f3f4f6;
+}
+
+.book-cover__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sampul default berbasis kategori */
+.book-cover--self-help {
+  background: linear-gradient(145deg, #2563eb, #1e3a8a);
+}
+
+.book-cover--fiction {
+  background: linear-gradient(145deg, #b91c1c, #7f1d1d);
+}
+
+.book-cover--history {
+  background: linear-gradient(145deg, #d97706, #b45309);
+}
+
+.book-cover--technology {
+  background: linear-gradient(145deg, #7c3aed, #5b21b6);
+}
+
+.book-cover--general {
+  background: linear-gradient(145deg, #475569, #1e293b);
+}
+
+.book-cover__title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  padding: var(--cover-padding);
+  font-family: var(--font-serif);
+  font-size: var(--cover-title-size);
+  font-weight: 700;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.book-cover__bookmark {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  width: var(--cover-bookmark);
+  height: var(--cover-bookmark);
+  color: #ffffff;
+  opacity: 0.95;
+}
+
+.book-cover__bookmark svg {
+  width: 100%;
+  height: 100%;
+}
