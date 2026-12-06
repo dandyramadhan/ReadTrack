@@ -44,6 +44,18 @@ class UserLogin(BaseModel):
         return value.strip().lower()
 
 
+class GoogleAuthRequest(BaseModel):
+    """Body untuk login/daftar memakai access token Google OAuth."""
+
+    access_token: str = Field(min_length=1)
+
+
+class UserProfileUpdate(BaseModel):
+    """Body untuk memperbarui display name pengguna."""
+
+    full_name: str = Field(min_length=1, max_length=100)
+
+
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

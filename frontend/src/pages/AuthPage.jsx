@@ -1,7 +1,85 @@
 import React, { useState } from "react";
+import { useGoogleLogin } from "@react-oauth/google";
 import * as api from "../api";
 import { ICONS } from "../utils/icons";
+import googleLogo from "../assets/icons/google_logo.png";
 import "./AuthPage.css";
+
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
+
+function EyeIcon({ open }) {
+  return open ? (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true">
+      <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.75" />
+    </svg>
+  ) : (
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true">
+      <path d="M3 3l18 18" />
+      <path d="M10.6 5.7A10.9 10.9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17.6 17.6 0 0 1-3.1 3.9" />
+      <path d="M6.5 6.9A17.4 17.4 0 0 0 2.5 12s3.5 6.5 9.5 6.5a10.6 10.6 0 0 0 4.4-.95" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </svg>
+  );
+}
+
+function PasswordField({
+  id,
+  label,
+  value,
+  onChange,
+  placeholder,
+  autoComplete,
+  visible,
+  onToggle,
+}) {
+  return (
+    <div className="auth-field">
+      <label htmlFor={id} className="auth-label">
+        {label} <span className="auth-required">*</span>
+      </label>
+      <div className="auth-password-wrapper">
+        <input
+          id={id}
+          type={visible ? "text" : "password"}
+          className="auth-input auth-input-password"
+          placeholder={placeholder}
+          value={value}
+          onChange={onChange}
+          required
+          autoComplete={autoComplete}
+        />
+        <button
+          type="button"
+          className="auth-toggle-pw"
+          onClick={onToggle}
+          aria-label={visible ? "Sembunyikan kata sandi" : "Lihat kata sandi"}
+          aria-pressed={visible}
+          title={visible ? "Sembunyikan kata sandi" : "Lihat kata sandi"}>
+          <EyeIcon open={visible} />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function AuthPage({ onLoginSuccess }) {
   const [mode, setMode] = useState("login"); // 'login' | 'register'
@@ -10,7 +88,9 @@ export default function AuthPage({ onLoginSuccess }) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
@@ -24,6 +104,8 @@ export default function AuthPage({ onLoginSuccess }) {
     resetFeedback();
     setPassword("");
     setConfirmPassword("");
+    setShowPassword(false);
+    setShowConfirmPassword(false);
   };
 
   const handleSubmit = async (e) => {
@@ -88,33 +170,27 @@ export default function AuthPage({ onLoginSuccess }) {
           throw new Error("Fungsi register tidak ditemukan di api.js.");
         }
 
-        const response =
-          registerFn.length >= 3
-            ? await registerFn(trimmedName, trimmedEmail, password)
-            : await registerFn({
-                full_name: trimmedName,
-                email: trimmedEmail,
-                password,
-              });
-
-        const userData = response?.user || response;
-
-        if (
-          userData &&
-          (userData.id || userData.email || userData.access_token)
-        ) {
-          localStorage.setItem("readtrack_user", JSON.stringify(userData));
-          if (onLoginSuccess) {
-            onLoginSuccess(userData);
-          }
+        if (registerFn.length >= 3) {
+          await registerFn(trimmedName, trimmedEmail, password);
         } else {
-          setSuccessMsg(
-            "Akun berhasil dibuat! Silakan masuk menggunakan akun Anda.",
-          );
-          setMode("login");
-          setPassword("");
-          setConfirmPassword("");
+          await registerFn({
+            full_name: trimmedName,
+            email: trimmedEmail,
+            password,
+          });
         }
+
+        // Registrasi berhasil: jangan auto-login. Kembali ke mode Login,
+        // isi otomatis email, kosongkan password, lalu beri notifikasi.
+        setMode("login");
+        setEmail(trimmedEmail);
+        setPassword("");
+        setConfirmPassword("");
+        setShowPassword(false);
+        setShowConfirmPassword(false);
+        setSuccessMsg(
+          "Registrasi berhasil! Silakan masuk dengan akun Anda.",
+        );
       }
     } catch (err) {
       const detail =
@@ -130,11 +206,46 @@ export default function AuthPage({ onLoginSuccess }) {
     }
   };
 
+  const googleLogin = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      resetFeedback();
+      setGoogleLoading(true);
+      try {
+        const accessToken = tokenResponse?.access_token;
+        if (!accessToken) {
+          throw new Error("Token Google tidak ditemukan.");
+        }
+
+        const userData = await api.loginWithGoogle(accessToken);
+        localStorage.setItem("readtrack_user", JSON.stringify(userData));
+
+        if (onLoginSuccess) {
+          onLoginSuccess(userData);
+        }
+      } catch (err) {
+        setError(
+          err?.message || "Gagal masuk dengan akun Google. Silakan coba lagi.",
+        );
+      } finally {
+        setGoogleLoading(false);
+      }
+    },
+    onError: () => {
+      setGoogleLoading(false);
+      setError("Login Google dibatalkan atau gagal. Silakan coba lagi.");
+    },
+  });
+
   const handleGoogleAuth = () => {
     resetFeedback();
-    setError(
-      "Autentikasi Google belum dihubungkan ke backend lokal. Silakan gunakan Email & Kata Sandi.",
-    );
+    if (!GOOGLE_CLIENT_ID) {
+      setError(
+        "Google Client ID belum dikonfigurasi. Atur VITE_GOOGLE_CLIENT_ID terlebih dahulu.",
+      );
+      return;
+    }
+    setGoogleLoading(true);
+    googleLogin();
   };
 
   return (
@@ -200,54 +311,36 @@ export default function AuthPage({ onLoginSuccess }) {
             />
           </div>
 
-          <div className="auth-field">
-            <label htmlFor="auth-password" className="auth-label">
-              Kata Sandi <span className="auth-required">*</span>
-            </label>
-            <div className="auth-password-wrapper">
-              <input
-                id="auth-password"
-                type={showPassword ? "text" : "password"}
-                className="auth-input auth-input-password"
-                placeholder="Masukkan kata sandi"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                autoComplete={
-                  mode === "login" ? "current-password" : "new-password"
-                }
-              />
-              <button
-                type="button"
-                className="auth-toggle-pw"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={
-                  showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"
-                }>
-                {showPassword ? "Sembunyikan" : "Lihat"}
-              </button>
-            </div>
-          </div>
+          <PasswordField
+            id="auth-password"
+            label="Kata Sandi"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Masukkan kata sandi"
+            autoComplete={
+              mode === "login" ? "current-password" : "new-password"
+            }
+            visible={showPassword}
+            onToggle={() => setShowPassword((prev) => !prev)}
+          />
 
           {mode === "register" && (
-            <div className="auth-field">
-              <label htmlFor="auth-confirm-password" className="auth-label">
-                Ulangi Kata Sandi <span className="auth-required">*</span>
-              </label>
-              <input
-                id="auth-confirm-password"
-                type={showPassword ? "text" : "password"}
-                className="auth-input"
-                placeholder="Ulangi kata sandi"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-                autoComplete="new-password"
-              />
-            </div>
+            <PasswordField
+              id="auth-confirm-password"
+              label="Ulangi Kata Sandi"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Ulangi kata sandi"
+              autoComplete="new-password"
+              visible={showConfirmPassword}
+              onToggle={() => setShowConfirmPassword((prev) => !prev)}
+            />
           )}
 
-          <button type="submit" className="auth-submit-btn" disabled={loading}>
+          <button
+            type="submit"
+            className="auth-submit-btn"
+            disabled={loading || googleLoading}>
             {loading
               ? "Memproses..."
               : mode === "login"
@@ -263,15 +356,20 @@ export default function AuthPage({ onLoginSuccess }) {
         <button
           type="button"
           className="auth-google-btn"
-          onClick={handleGoogleAuth}>
+          onClick={handleGoogleAuth}
+          disabled={googleLoading}>
           <img
-            src={ICONS.google}
+            src={googleLogo}
             alt=""
             className="rt-icon rt-icon-md"
             aria-hidden="true"
           />
           <span>
-            {mode === "login" ? "Login with Google" : "sign up with Google"}
+            {googleLoading
+              ? "Menghubungkan ke Google..."
+              : mode === "login"
+                ? "Login with Google"
+                : "Sign up with Google"}
           </span>
         </button>
 

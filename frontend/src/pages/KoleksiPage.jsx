@@ -23,6 +23,7 @@ export default function KoleksiPage({
   onBooksChanged,
   onOpenAddModal,
   onSelectBook,
+  onOpenLevelModal,
 }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -80,7 +81,9 @@ export default function KoleksiPage({
         title="Koleksi Buku"
         subtitle="Kelola seluruh buku dalam rak virtual milikmu."
         level={metrics.userLevel}
+        rankTitle={metrics.rankTitle}
         formattedPages={metrics.formattedPages}
+        onLevelClick={onOpenLevelModal}
         primaryAction={{
           icon: "+",
           label: "Tambah Buku",

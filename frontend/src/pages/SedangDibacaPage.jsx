@@ -19,6 +19,7 @@ export default function SedangDibacaPage({
   onBooksChanged,
   onNavigate,
   onSelectBook,
+  onOpenLevelModal,
 }) {
   const [expandedBookId, setExpandedBookId] = useState(null);
   const [pageInput, setPageInput] = useState("");
@@ -94,7 +95,9 @@ export default function SedangDibacaPage({
         title="Sedang Dibaca"
         subtitle="Pantau progres membacamu secara berkala di sini."
         level={metrics.userLevel}
+        rankTitle={metrics.rankTitle}
         formattedPages={metrics.formattedPages}
+        onLevelClick={onOpenLevelModal}
       />
 
       {loading ? (

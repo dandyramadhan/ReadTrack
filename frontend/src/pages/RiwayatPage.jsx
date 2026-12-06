@@ -16,6 +16,7 @@ export default function RiwayatPage({
   metrics: externalMetrics,
   loading = false,
   onSelectBook,
+  onOpenLevelModal,
 }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -55,7 +56,9 @@ export default function RiwayatPage({
         title="Riwayat Membaca"
         subtitle="Evaluasi pencapaian membaca buku yang telah selesai."
         level={metrics.userLevel}
+        rankTitle={metrics.rankTitle}
         formattedPages={metrics.formattedPages}
+        onLevelClick={onOpenLevelModal}
       />
 
       {/* Toolbar Pencarian & Filter */}

@@ -78,17 +78,80 @@ export function getCategoryBadgeClass(category) {
 }
 
 /**
- * Predikat level sesuai fungsi reading_level_title() di main.py
+ * Tabel 10 level pembaca. WAJIB tetap sinkron dengan READER_LEVELS pada
+ * backend/main.py (nama title & rentang halaman).
  */
-export function getReaderRank(level) {
-  if (level <= 2) return "Pembaca Pemula";
-  if (level <= 5) return "Pembaca Aktif";
-  return "Pembaca Setia";
+export const PAGES_PER_LEVEL = 500;
+export const MAX_READER_LEVEL = 10;
+
+export const READER_LEVELS = [
+  {level: 1, title: "New Reader", minPages: 0, maxPages: 249},
+  {level: 2, title: "Casual Reader", minPages: 250, maxPages: 749},
+  {level: 3, title: "Regular Reader", minPages: 750, maxPages: 1499},
+  {level: 4, title: "Active Reader", minPages: 1500, maxPages: 2999},
+  {level: 5, title: "Book Lover", minPages: 3000, maxPages: 4999},
+  {level: 6, title: "Bookworm", minPages: 5000, maxPages: 7999},
+  {level: 7, title: "Dedicated Reader", minPages: 8000, maxPages: 11499},
+  {level: 8, title: "Senior Reader", minPages: 12500, maxPages: 17999},
+  {level: 9, title: "Master Reader", minPages: 18000, maxPages: 24999},
+  {level: 10, title: "Reading Legend", minPages: 25000, maxPages: null},
+];
+
+/**
+ * Rentang halaman yang sudah diformat, mis. "0 – 499" atau "4.500+".
+ */
+export function formatLevelRange(levelInfo) {
+  if (!levelInfo) return "—";
+  const min = Number(levelInfo.minPages || 0).toLocaleString("id-ID");
+  if (levelInfo.maxPages === null || levelInfo.maxPages === undefined) {
+    return `${min}+`;
+  }
+  const max = Number(levelInfo.maxPages).toLocaleString("id-ID");
+  return `${min} – ${max}`;
 }
 
 /**
- * Menghitung total halaman terbaca, level (500 hal/level), format angka, dan predikat
- * dengan prioritas data dari endpoint GET /dashboard/{user_id}.
+ * Predikat level sesuai fungsi reading_level_title() di main.py
+ */
+export function getReaderRank(level) {
+  const index = Math.min(Math.max(Number(level) || 1, 1), MAX_READER_LEVEL) - 1;
+  return READER_LEVELS[index].title;
+}
+
+/**
+ * Informasi level lengkap: level saat ini, title, sisa halaman, dan progres
+ * menuju level berikutnya.
+ */
+export function getLevelProgress(totalPagesRead) {
+  const pages = Math.max(Number(totalPagesRead) || 0, 0);
+  const level = Math.min(
+    Math.floor(pages / PAGES_PER_LEVEL) + 1,
+    MAX_READER_LEVEL,
+  );
+  const current = READER_LEVELS[level - 1];
+  const next = level < MAX_READER_LEVEL ? READER_LEVELS[level] : null;
+  const pagesIntoLevel = pages - current.minPages;
+  const levelSpan = next ? next.minPages - current.minPages : PAGES_PER_LEVEL;
+  const progressPercent = next
+    ? Math.min(100, Math.max(0, (pagesIntoLevel / levelSpan) * 100))
+    : 100;
+  const pagesToNext = next ? Math.max(next.minPages - pages, 0) : 0;
+
+  return {
+    level,
+    title: current.title,
+    current,
+    next,
+    pages,
+    pagesToNext,
+    progressPercent,
+    isMaxLevel: level >= MAX_READER_LEVEL,
+  };
+}
+
+/**
+ * Menghitung total halaman terbaca, level (500 hal/level, maksimal 10), format
+ * angka, dan predikat dengan prioritas data dari endpoint GET /dashboard/{user_id}.
  */
 export function calculateReaderMetrics(books = [], stats = null) {
   const computedPages = books.reduce(
@@ -103,8 +166,11 @@ export function calculateReaderMetrics(books = [], stats = null) {
 
   const userLevel =
     stats?.level !== undefined
-      ? Number(stats.level)
-      : Math.floor(Math.max(totalPagesRead, 0) / 500) + 1;
+      ? Math.min(Number(stats.level), MAX_READER_LEVEL)
+      : Math.min(
+          Math.floor(Math.max(totalPagesRead, 0) / PAGES_PER_LEVEL) + 1,
+          MAX_READER_LEVEL,
+        );
 
   const rankTitle = stats?.level_title || getReaderRank(userLevel);
   const formattedPages = totalPagesRead.toLocaleString("id-ID");

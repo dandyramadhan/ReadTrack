@@ -20,6 +20,7 @@ export default function DetailBukuPage({
   metrics: externalMetrics,
   onBack,
   onBooksChanged,
+  onOpenLevelModal,
 }) {
   const [history, setHistory] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
@@ -202,7 +203,9 @@ export default function DetailBukuPage({
         title="Detail Buku"
         subtitle="Buku anda, Progress Membaca, dan Waktu Baca dalam satu tempat"
         level={metrics.userLevel}
+        rankTitle={metrics.rankTitle}
         formattedPages={metrics.formattedPages}
+        onLevelClick={onOpenLevelModal}
         backLabel="Kembali ke Koleksi Buku"
         onBack={onBack}
       />

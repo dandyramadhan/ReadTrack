@@ -10,6 +10,8 @@ import RiwayatPage from "./pages/RiwayatPage";
 import DetailBukuPage from "./pages/DetailBukuPage";
 import BookFormModal from "./components/BookFormModal";
 import QuickGuideModal from "./components/QuickGuideModal";
+import LevelModal from "./components/LevelModal";
+import ProfileModal from "./components/ProfileModal";
 import "./App.css";
 
 const NAV_ITEMS = [
@@ -37,6 +39,8 @@ export default function App() {
   const [selectedBook, setSelectedBook] = useState(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
+  const [isLevelModalOpen, setIsLevelModalOpen] = useState(false);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   const userId = user?.id;
 
@@ -86,6 +90,12 @@ export default function App() {
     setActiveTab("dashboard");
   };
 
+  const handleProfileUpdated = (updatedUser) => {
+    const mergedUser = { ...user, ...updatedUser };
+    setUser(mergedUser);
+    localStorage.setItem("readtrack_user", JSON.stringify(mergedUser));
+  };
+
   const handleOpenBookDetail = (book) => {
     setSelectedBook(book);
     setActiveTab("detail");
@@ -110,6 +120,12 @@ export default function App() {
     .map((part) => part[0]?.toUpperCase() || "")
     .join("");
 
+  const navTab = activeTab === "detail" ? "collection" : activeTab;
+  const activeNavIndex = Math.max(
+    NAV_ITEMS.findIndex((item) => item.id === navTab),
+    0,
+  );
+
   return (
     <div className="app-shell">
       {/* Sidebar Kiri Tetap */}
@@ -124,6 +140,11 @@ export default function App() {
         </div>
 
         <nav className="sidebar-nav" aria-label="Navigasi Utama">
+          <span
+            className="sidebar-nav-indicator"
+            style={{ transform: `translateY(${activeNavIndex * 46}px)` }}
+            aria-hidden="true"
+          />
           {NAV_ITEMS.map((item) => {
             const isActive =
               activeTab === item.id ||
@@ -150,18 +171,44 @@ export default function App() {
         {/* Profil User + Level & Logout di Kiri Bawah */}
         <div className="rt-sidebar-bottom">
           <div className="sidebar-profile rt-profile-row">
-            <div className="rt-avatar-fallback" aria-hidden="true">
-              {initials || "U"}
-            </div>
+            <button
+              type="button"
+              className="rt-profile-main"
+              onClick={() => setIsProfileModalOpen(true)}
+              title="Edit Profil">
+              <div className="rt-avatar-fallback" aria-hidden="true">
+                {initials || "U"}
+              </div>
 
-            <div className="rt-profile-meta">
-              <div className="rt-profile-name" title={fullName}>
-                {fullName}
+              <div className="rt-profile-meta">
+                <div className="rt-profile-name" title={fullName}>
+                  {fullName}
+                </div>
               </div>
-              <div className="rt-profile-rank">
-                Level {metrics.userLevel} &bull; {metrics.rankTitle}
-              </div>
-            </div>
+
+              <svg
+                className="rt-profile-edit-icon"
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              className="rt-profile-rank rt-profile-rank-btn"
+              onClick={() => setIsLevelModalOpen(true)}
+              title="Lihat rincian level dan title pembaca">
+              Level {metrics.userLevel} &bull; {metrics.rankTitle}
+            </button>
           </div>
 
           <button
@@ -181,6 +228,7 @@ export default function App() {
 
       {/* Konten Utama */}
       <main className="main-content">
+        <div className="page-transition" key={activeTab}>
         {activeTab === "dashboard" && (
           <DashboardPage
             user={user}
@@ -191,6 +239,7 @@ export default function App() {
             onNavigate={handleNavigate}
             onOpenAddModal={() => setIsAddModalOpen(true)}
             onSelectBook={handleOpenBookDetail}
+            onOpenLevelModal={() => setIsLevelModalOpen(true)}
           />
         )}
 
@@ -202,6 +251,7 @@ export default function App() {
             onBooksChanged={fetchUserData}
             onOpenAddModal={() => setIsAddModalOpen(true)}
             onSelectBook={handleOpenBookDetail}
+            onOpenLevelModal={() => setIsLevelModalOpen(true)}
           />
         )}
 
@@ -213,6 +263,7 @@ export default function App() {
             onBooksChanged={fetchUserData}
             onNavigate={handleNavigate}
             onSelectBook={handleOpenBookDetail}
+            onOpenLevelModal={() => setIsLevelModalOpen(true)}
           />
         )}
 
@@ -222,6 +273,7 @@ export default function App() {
             metrics={metrics}
             loading={loadingData}
             onSelectBook={handleOpenBookDetail}
+            onOpenLevelModal={() => setIsLevelModalOpen(true)}
           />
         )}
 
@@ -232,8 +284,10 @@ export default function App() {
             metrics={metrics}
             onBack={() => setActiveTab("collection")}
             onBooksChanged={fetchUserData}
+            onOpenLevelModal={() => setIsLevelModalOpen(true)}
           />
         )}
+        </div>
       </main>
 
       {/* Modal Global */}
@@ -249,6 +303,19 @@ export default function App() {
         onClose={() => setIsGuideModalOpen(false)}
         onNavigate={handleNavigate}
         onOpenAddModal={() => setIsAddModalOpen(true)}
+      />
+
+      <LevelModal
+        isOpen={isLevelModalOpen}
+        onClose={() => setIsLevelModalOpen(false)}
+        metrics={metrics}
+      />
+
+      <ProfileModal
+        isOpen={isProfileModalOpen}
+        onClose={() => setIsProfileModalOpen(false)}
+        user={user}
+        onSaved={handleProfileUpdated}
       />
     </div>
   );

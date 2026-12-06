@@ -1,0 +1,258 @@
+.level-modal {
+  width: min(560px, 100%);
+  padding: 26px 26px 24px;
+}
+
+.level-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.level-modal-eyebrow {
+  margin-bottom: 4px;
+  color: var(--accent-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.level-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.level-modal-close:hover {
+  background: #fdfaf6;
+  border-color: #d8cfc2;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Ringkasan level
+   -------------------------------------------------------------------------- */
+.level-summary-card {
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, #fff9ef 0%, #ffffff 65%);
+}
+
+.level-summary-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.level-badge-large {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.level-summary-copy {
+  min-width: 0;
+}
+
+.level-summary-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.level-summary-title {
+  margin: 2px 0 4px;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.level-summary-pages {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.level-summary-pages strong {
+  color: var(--text-primary);
+}
+
+.level-progress-track {
+  width: 100%;
+  height: 9px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1ede6;
+}
+
+.level-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e0a256, var(--accent-primary));
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.level-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.level-progress-hint {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Tabel level
+   -------------------------------------------------------------------------- */
+.level-table-section {
+  margin-top: 22px;
+}
+
+.level-table-heading {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.level-table-wrap {
+  max-height: 288px;
+  overflow-y: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.level-table {
+  font-size: 13px;
+}
+
+.level-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 14px;
+  background: #faf6f0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.level-table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f3eee7;
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.level-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.level-row-active td {
+  background: #fef8ec;
+}
+
+.level-table-level {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #f1ede6;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.level-row-active .level-table-level {
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+}
+
+.level-table-title {
+  font-weight: 600;
+}
+
+.level-active-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.level-table-range {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.level-table-note {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+@media (max-width: 480px) {
+  .level-modal {
+    padding: 20px 18px 18px;
+  }
+
+  .level-summary-top {
+    gap: 12px;
+  }
+
+  .level-badge-large {
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+  }
+
+  .level-summary-title {
+    font-size: 18px;
+  }
+}

@@ -166,31 +166,47 @@ p {
 }
 
 .sidebar-nav {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+/* Latar belakang aktif yang bergeser halus mengikuti menu terpilih. */
+.sidebar-nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  pointer-events: none;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .sidebar-link {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 14px;
+  height: 42px;
+  padding: 0 14px;
   border-radius: 10px;
   color: var(--text-primary);
   font-size: 14px;
   font-weight: 500;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
-.sidebar-link:hover {
+.sidebar-link:hover:not(.active) {
   background: #f7f2ea;
 }
 
 .sidebar-link.active {
-  background: var(--accent-soft);
+  background: transparent;
   color: var(--accent-soft-text);
   font-weight: 600;
 }
@@ -255,6 +271,35 @@ p {
   font-weight: 500;
   white-space: nowrap;
   box-shadow: 0 1px 2px rgba(31, 41, 55, 0.03);
+}
+
+.level-pill-clickable {
+  gap: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.level-pill-clickable:hover {
+  background: #fffaf2;
+  border-color: #e6c79b;
+  box-shadow: 0 4px 14px rgba(201, 106, 18, 0.12);
+  transform: translateY(-1px);
+}
+
+.level-pill-clickable:active {
+  transform: translateY(0);
+}
+
+.level-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  flex-shrink: 0;
 }
 
 /* --------------------------------------------------------------------------

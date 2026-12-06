@@ -67,6 +67,16 @@ export function loginUser(email, password) {
   return jsonRequest('/login', 'POST', { email, password })
 }
 
+export function loginWithGoogle(accessToken) {
+  return jsonRequest('/auth/google', 'POST', { access_token: accessToken })
+}
+
+export function updateUserProfile(userId, fullName) {
+  return jsonRequest(`/users/${userId}/profile`, 'PUT', {
+    full_name: fullName,
+  })
+}
+
 // ---------------------------------------------------------------------------
 // Dashboard
 // ---------------------------------------------------------------------------

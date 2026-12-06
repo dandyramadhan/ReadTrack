@@ -20,6 +20,7 @@ export default function DashboardPage({
   onNavigate,
   onOpenAddModal,
   onSelectBook,
+  onOpenLevelModal,
 }) {
   const metrics = useMemo(
     () => externalMetrics || calculateReaderMetrics(books, stats),
@@ -70,7 +71,6 @@ export default function DashboardPage({
   const booksThisMonth = stats?.books_this_month ?? 0;
 
   const fullName = user?.full_name || "Aria Sastra";
-  const firstName = fullName.split(" ")[0];
 
   const statCards = [
     {
@@ -102,10 +102,12 @@ export default function DashboardPage({
   return (
     <div className="dash-page">
       <PageHeader
-        title={`Selamat Datang, ${firstName}!`}
+        title={`Selamat Datang, ${fullName}!`}
         subtitle="Berikut adalah ringkasan progres membacamu hari ini."
         level={metrics.userLevel}
+        rankTitle={metrics.rankTitle}
         formattedPages={metrics.formattedPages}
+        onLevelClick={onOpenLevelModal}
         secondaryAction={{
           label: "Quick guide",
           onClick: () => onNavigate && onNavigate("guide"),

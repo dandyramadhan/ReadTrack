@@ -27,9 +27,61 @@ def get_db():
         db.close()
 
 
+def _migrate_password_hash_nullable() -> None:
+    """Pastikan kolom users.password_hash boleh NULL pada database lama.
+
+    SQLite tidak mendukung ALTER COLUMN, jadi tabel users dibangun ulang
+    hanya ketika kolom lama masih memiliki constraint NOT NULL.
+    """
+    if engine.dialect.name != "sqlite":
+        return
+
+    raw = engine.raw_connection()
+    try:
+        cursor = raw.cursor()
+        columns = cursor.execute("PRAGMA table_info(users)").fetchall()
+        password_col = next(
+            (col for col in columns if col[1] == "password_hash"), None
+        )
+        # Indeks 3 pada PRAGMA table_info adalah flag NOT NULL.
+        if password_col is None or password_col[3] == 0:
+            return
+
+        cursor.execute("PRAGMA foreign_keys=OFF")
+        cursor.execute(
+            """
+            CREATE TABLE users_new (
+                id INTEGER NOT NULL,
+                full_name VARCHAR(100) NOT NULL,
+                email VARCHAR(255) NOT NULL,
+                password_hash VARCHAR(255),
+                PRIMARY KEY (id)
+            )
+            """
+        )
+        cursor.execute(
+            """
+            INSERT INTO users_new (id, full_name, email, password_hash)
+            SELECT id, full_name, email, password_hash FROM users
+            """
+        )
+        cursor.execute("DROP TABLE users")
+        cursor.execute("ALTER TABLE users_new RENAME TO users")
+        cursor.execute("CREATE INDEX ix_users_id ON users (id)")
+        cursor.execute("CREATE UNIQUE INDEX ix_users_email ON users (email)")
+        raw.commit()
+    finally:
+        try:
+            cursor.execute("PRAGMA foreign_keys=ON")
+        except Exception:
+            pass
+        raw.close()
+
+
 def init_db() -> None:
     """Membuat seluruh tabel yang terdaftar pada Base bila belum ada."""
     # Import di dalam fungsi agar model terdaftar pada Base sebelum create_all.
     import models  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
+    _migrate_password_hash_nullable()

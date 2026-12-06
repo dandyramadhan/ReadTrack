@@ -29,7 +29,8 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     full_name = Column(String(100), nullable=False)
     email = Column(String(255), unique=True, nullable=False, index=True)
-    password_hash = Column(String(255), nullable=False)
+    # Boleh NULL untuk akun yang mendaftar lewat Google (tanpa password lokal).
+    password_hash = Column(String(255), nullable=True)
 
     books = relationship(
         "Book",

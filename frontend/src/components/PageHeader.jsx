@@ -1,17 +1,22 @@
 import React from "react";
+import { getReaderRank } from "../utils/bookHelpers";
 
 export default function PageHeader({
   title,
   subtitle,
   level,
+  rankTitle,
   formattedPages,
   showLevelBadge = true,
+  onLevelClick,
   backLabel,
   onBack,
   secondaryAction,
   primaryAction,
 }) {
   const hasActions = showLevelBadge || secondaryAction || primaryAction;
+  const readerTitle = rankTitle || getReaderRank(level);
+  const levelLabel = `Level ${level ?? 1} • ${readerTitle} • ${formattedPages ?? "0"} Halaman`;
 
   return (
     <div className="stack" style={{ marginBottom: 28 }}>
@@ -25,13 +30,23 @@ export default function PageHeader({
           <div className="page-actions">
             {(showLevelBadge || secondaryAction) && (
               <div className="row" style={{ flexWrap: "wrap", gap: 10 }}>
-                {showLevelBadge && (
-                  <span
-                    className="level-pill"
-                    title="Level pembaca berdasarkan akumulasi halaman">
-                    Level {level ?? 1} &bull; {formattedPages ?? "0"} Halaman
-                  </span>
-                )}
+                {showLevelBadge &&
+                  (onLevelClick ? (
+                    <button
+                      type="button"
+                      className="level-pill level-pill-clickable"
+                      onClick={onLevelClick}
+                      title="Lihat rincian level dan title pembaca">
+                      <span className="level-pill-dot" aria-hidden="true" />
+                      <span>{levelLabel}</span>
+                    </button>
+                  ) : (
+                    <span
+                      className="level-pill"
+                      title="Level pembaca berdasarkan akumulasi halaman">
+                      {levelLabel}
+                    </span>
+                  ))}
 
                 {secondaryAction && (
                   <button

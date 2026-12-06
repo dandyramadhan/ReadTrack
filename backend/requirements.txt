@@ -3,3 +3,6 @@ uvicorn
 sqlalchemy
 pydantic
 python-multipart
+google-auth
+requests
+python-dotenv

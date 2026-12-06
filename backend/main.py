@@ -22,8 +22,10 @@ from fastapi import (
     UploadFile,
     status,
 )
+from dotenv import load_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+import requests
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
@@ -32,18 +34,24 @@ from models import Book, ReadingProgress, User, wibnow
 from schemas import (
     BookOut,
     DashboardSummary,
+    GoogleAuthRequest,
     ProgressUpdate,
     ReadingProgressOut,
     TokenResponse,
     UserLogin,
     UserOut,
+    UserProfileUpdate,
     UserRegister,
 )
+
+# Muat variabel environment dari backend/.env lebih awal, sebelum os.getenv.
+load_dotenv()
 
 # ---------------------------------------------------------------------------
 # Konfigurasi autentikasi sederhana (tanpa dependency tambahan)
 # ---------------------------------------------------------------------------
 SECRET_KEY = os.getenv("READTRACK_SECRET_KEY", "readtrack-dev-secret-key-change-me")
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
 TOKEN_TTL_SECONDS = 7 * 24 * 60 * 60  # 7 hari
 PBKDF2_ITERATIONS = 260_000
 
@@ -65,22 +73,36 @@ CONTENT_TYPE_EXTENSIONS = {
 VALID_STATUSES = {"Belum Dibaca", "Sedang Dibaca", "Selesai Dibaca"}
 VALID_CATEGORIES = {"Self-Help", "Fiction", "Science", "History", "Technology", "Business", "General"}
 
-# Setiap 500 halaman terbaca menaikkan satu level.
+# Setiap 500 halaman terbaca menaikkan satu level, maksimal 10 level.
 PAGES_PER_LEVEL = 500
+MAX_READER_LEVEL = 10
+
+# Tabel 10 level pembaca. WAJIB tetap sinkron dengan READER_LEVELS pada
+# frontend/src/utils/bookHelpers.js (nama title & rentang halaman).
+READER_LEVELS = [
+    {"level": 1, "title": "New Reader", "min_pages": 0, "max_pages": 249},
+    {"level": 2, "title": "Casual Reader", "min_pages": 250, "max_pages": 749},
+    {"level": 3, "title": "Regular Reader", "min_pages": 750, "max_pages": 1499},
+    {"level": 4, "title": "Active Reader", "min_pages": 1500, "max_pages": 2999},
+    {"level": 5, "title": "Book Lover", "min_pages": 3000, "max_pages": 4999},
+    {"level": 6, "title": "Bookworm", "min_pages": 5000, "max_pages": 7999},
+    {"level": 7, "title": "Dedicated Reader", "min_pages": 8000, "max_pages": 12499},
+    {"level": 8, "title": "Senior Reader", "min_pages": 12500, "max_pages": 17999},
+    {"level": 9, "title": "Master Reader", "min_pages": 18000, "max_pages": 24999},
+    {"level": 10, "title": "Reading Legend", "min_pages": 25000, "max_pages": None},
+]
 
 
 def reading_level(total_pages_read: int) -> int:
-    """Menghitung level membaca berdasarkan akumulasi halaman."""
-    return max(total_pages_read, 0) // PAGES_PER_LEVEL + 1
+    """Menghitung level membaca berdasarkan akumulasi halaman (maksimal 10)."""
+    level = max(total_pages_read, 0) // PAGES_PER_LEVEL + 1
+    return min(level, MAX_READER_LEVEL)
 
 
 def reading_level_title(level: int) -> str:
-    """Predikat level yang ditampilkan di profil dan dashboard."""
-    if level <= 2:
-        return "Pembaca Pemula"
-    if level <= 5:
-        return "Pembaca Aktif"
-    return "Pembaca Setia"
+    """Predikat level yang ditampilkan di profil, header, dan dashboard."""
+    index = min(max(level, 1), MAX_READER_LEVEL) - 1
+    return READER_LEVELS[index]["title"]
 
 
 def hash_password(password: str) -> str:
@@ -257,7 +279,12 @@ def register(payload: UserRegister, db: Session = Depends(get_db)):
 def login(payload: UserLogin, db: Session = Depends(get_db)):
     """Memverifikasi kredensial email dan mengembalikan access token."""
     user = db.query(User).filter(User.email == payload.email).first()
-    if user is None or not verify_password(payload.password, user.password_hash):
+    # Akun Google (password_hash NULL) tidak bisa login memakai password lokal.
+    if (
+        user is None
+        or not user.password_hash
+        or not verify_password(payload.password, user.password_hash)
+    ):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Email atau password salah",
@@ -269,6 +296,81 @@ def login(payload: UserLogin, db: Session = Depends(get_db)):
         token_type="bearer",
         user=UserOut.model_validate(user),
     )
+
+
+@app.post("/auth/google", response_model=UserOut)
+def google_auth(payload: GoogleAuthRequest, db: Session = Depends(get_db)):
+    """Login/daftar via Google: verifikasi access token, lalu buat user bila baru."""
+    try:
+        response = requests.get(
+            "https://www.googleapis.com/oauth2/v3/userinfo",
+            headers={"Authorization": f"Bearer {payload.access_token}"},
+            timeout=10,
+        )
+    except requests.RequestException:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Tidak dapat menghubungi layanan Google",
+        )
+
+    if response.status_code != 200:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token Google tidak valid atau sudah kedaluwarsa",
+        )
+
+    profile = response.json()
+    email = (profile.get("email") or "").strip().lower()
+    full_name = (profile.get("name") or "").strip()
+
+    if not email:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Akun Google tidak memiliki alamat email",
+        )
+
+    user = db.query(User).filter(User.email == email).first()
+    if user is None:
+        user = User(
+            full_name=full_name or email.split("@")[0],
+            email=email,
+            password_hash=None,
+        )
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+    # Jika user sudah ada, full_name yang tersimpan (custom display name)
+    # sengaja tidak ditimpa oleh nama profil Google.
+
+    return UserOut.model_validate(user)
+
+
+@app.put("/users/{user_id}/profile", response_model=UserOut)
+def update_user_profile(
+    user_id: int,
+    payload: UserProfileUpdate,
+    db: Session = Depends(get_db),
+):
+    """Memperbarui display name pengguna tanpa mengubah email akun."""
+    user = db.query(User).filter(User.id == user_id).first()
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User tidak ditemukan",
+        )
+
+    new_name = payload.full_name.strip()
+    if not new_name:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Nama lengkap tidak boleh kosong",
+        )
+
+    user.full_name = new_name
+    db.commit()
+    db.refresh(user)
+
+    return UserOut.model_validate(user)
 
 
 # ---------------------------------------------------------------------------
