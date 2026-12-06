@@ -1,0 +1,544 @@
+<mxfile host="app.diagrams.net" agent="Claude">
+  <diagram id="ucd" name="Use Case Diagram dan Description">
+    <mxGraphModel dx="850" dy="442" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;" value="Use Case Diagram" vertex="1">
+          <mxGeometry height="30" width="400" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0D9FF;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="596" width="603" x="215" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="User" vertex="1">
+          <mxGeometry height="77" width="38" x="155" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#36393d;fontSize=10;" value="Registrasi Akun" vertex="1">
+          <mxGeometry height="52" width="105" x="401" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#36393d;fontSize=10;" value="Login" vertex="1">
+          <mxGeometry height="52" width="105" x="401" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=10;" value="Melihat Dashboard" vertex="1">
+          <mxGeometry height="52" width="105" x="508" y="201" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=#36393d;fontSize=10;" value="Menambah Buku" vertex="1">
+          <mxGeometry height="52" width="105" x="617" y="241" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=#36393d;fontSize=10;" value="Melihat Detail Buku" vertex="1">
+          <mxGeometry height="52" width="105" x="617" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=#36393d;fontSize=10;" value="Mengubah Data Buku" vertex="1">
+          <mxGeometry height="52" width="105" x="617" y="367" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=#36393d;fontSize=10;" value="Menghapus Buku" vertex="1">
+          <mxGeometry height="52" width="105" x="617" y="438" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#cdeb8b;strokeColor=#36393d;fontSize=10;" value="Memperbarui progres membaca" vertex="1">
+          <mxGeometry height="52" width="105" x="497" y="491" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#cdeb8b;strokeColor=#36393d;fontSize=10;" value="Mengubah status buku" vertex="1">
+          <mxGeometry height="52" width="105" x="497" y="561" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=10;" value="Melihat buku sedang dibaca" vertex="1">
+          <mxGeometry height="52" width="105" x="362" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;fontSize=10;" value="Melihat riwayat membaca" vertex="1">
+          <mxGeometry height="52" width="105" x="363" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="actor" style="endArrow=none;html=1;rounded=0;strokeColor=#000000;" target="c15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#36393d;arcSize=12;" value="" vertex="1">
+          <mxGeometry height="123" width="156" x="624" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#36393d;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="651" y="526" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;" value="Autentikasi" vertex="1">
+          <mxGeometry height="20" width="100" x="675" y="523" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#647687;strokeColor=#314354;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="651" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;" value="Monitoring" vertex="1">
+          <mxGeometry height="20" width="100" x="675" y="552" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#cdeb8b;strokeColor=#36393d;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="651" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;" value="Status dan Progres" vertex="1">
+          <mxGeometry height="20" width="100" x="675" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffcc99;strokeColor=#36393d;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="651" y="614" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;" value="Koleksi Buku" vertex="1">
+          <mxGeometry height="20" width="100" x="675" y="611" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;" value="Use Case Description" vertex="1">
+          <mxGeometry height="30" width="400" x="40" y="688" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;fontColor=#ffffff;" value="Registrasi Akun" vertex="1">
+          <mxGeometry height="40" width="425" x="40" y="728" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="48" width="125" x="40" y="768" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat membuat akun baru agar data koleksi dan progres membacanya terlindungi." vertex="1">
+          <mxGeometry height="48" width="300" x="165" y="768" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="816" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="816" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User belum memiliki akun." vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="112" width="125" x="40" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User membuka halaman Registrasi.&lt;br&gt;2. User mengisi data (nama, email, password).&lt;br&gt;3. Sistem memvalidasi data dan menyimpan akun.&lt;br&gt;4. Sistem menampilkan pesan berhasil dan mengarahkan ke halaman Login." vertex="1">
+          <mxGeometry height="112" width="300" x="165" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="80" width="125" x="40" y="996" as="geometry" />
+        </mxCell>
+        <mxCell id="c47" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="3a. Data kosong atau tidak valid -&amp;gt; sistem menampilkan pesan kesalahan.&lt;br&gt;3b. Email sudah terdaftar -&amp;gt; sistem menampilkan pesan bahwa email sudah dipakai." vertex="1">
+          <mxGeometry height="80" width="300" x="165" y="996" as="geometry" />
+        </mxCell>
+        <mxCell id="c48" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="1076" as="geometry" />
+        </mxCell>
+        <mxCell id="c49" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Akun baru berhasil dibuat." vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="1076" as="geometry" />
+        </mxCell>
+        <mxCell id="c50" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Login" vertex="1">
+          <mxGeometry height="40" width="425" x="505" y="728" as="geometry" />
+        </mxCell>
+        <mxCell id="c51" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="768" as="geometry" />
+        </mxCell>
+        <mxCell id="c52" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat masuk ke dalam sistem." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="768" as="geometry" />
+        </mxCell>
+        <mxCell id="c53" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="802" as="geometry" />
+        </mxCell>
+        <mxCell id="c54" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="802" as="geometry" />
+        </mxCell>
+        <mxCell id="c55" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="836" as="geometry" />
+        </mxCell>
+        <mxCell id="c56" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah terdaftar." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="836" as="geometry" />
+        </mxCell>
+        <mxCell id="c57" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="64" width="125" x="505" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="c58" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User memasukkan email dan password.&lt;br&gt;2. Sistem memverifikasi data.&lt;br&gt;3. User berhasil masuk ke Dashboard." vertex="1">
+          <mxGeometry height="64" width="300" x="630" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="c59" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="48" width="125" x="505" y="934" as="geometry" />
+        </mxCell>
+        <mxCell id="c60" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="2a. Email atau password salah -&amp;gt; tampil pesan kesalahan." vertex="1">
+          <mxGeometry height="48" width="300" x="630" y="934" as="geometry" />
+        </mxCell>
+        <mxCell id="c61" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="982" as="geometry" />
+        </mxCell>
+        <mxCell id="c62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User masuk ke sistem." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="982" as="geometry" />
+        </mxCell>
+        <mxCell id="c63" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Melihat Dashboard" vertex="1">
+          <mxGeometry height="40" width="425" x="505" y="1056" as="geometry" />
+        </mxCell>
+        <mxCell id="c64" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="48" width="125" x="505" y="1096" as="geometry" />
+        </mxCell>
+        <mxCell id="c65" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat melihat ringkasan jumlah buku dan progres membaca." vertex="1">
+          <mxGeometry height="48" width="300" x="630" y="1096" as="geometry" />
+        </mxCell>
+        <mxCell id="c66" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="1144" as="geometry" />
+        </mxCell>
+        <mxCell id="c67" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="1144" as="geometry" />
+        </mxCell>
+        <mxCell id="c68" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="1178" as="geometry" />
+        </mxCell>
+        <mxCell id="c69" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah login." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="1178" as="geometry" />
+        </mxCell>
+        <mxCell id="c70" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="96" width="125" x="505" y="1212" as="geometry" />
+        </mxCell>
+        <mxCell id="c71" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User membuka menu Dashboard.&lt;br&gt;2. Sistem menghitung total buku dan jumlah buku per status.&lt;br&gt;3. Sistem menampilkan kartu statistik, progress bar, dan buku terakhir dibaca." vertex="1">
+          <mxGeometry height="96" width="300" x="630" y="1212" as="geometry" />
+        </mxCell>
+        <mxCell id="c72" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="80" width="125" x="505" y="1308" as="geometry" />
+        </mxCell>
+        <mxCell id="c73" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="2a. Belum ada buku -&amp;gt; semua jumlah 0 dan tampil pesan koleksi kosong.&lt;br&gt;2b. Basis data tidak dapat diakses -&amp;gt; tampil pesan kesalahan." vertex="1">
+          <mxGeometry height="80" width="300" x="630" y="1308" as="geometry" />
+        </mxCell>
+        <mxCell id="c74" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="1388" as="geometry" />
+        </mxCell>
+        <mxCell id="c75" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Ringkasan terbaru ditampilkan." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="1388" as="geometry" />
+        </mxCell>
+        <mxCell id="c76" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Melihat Buku Sedang Dibaca" vertex="1">
+          <mxGeometry height="40" width="425" x="40" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="c77" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="48" width="125" x="40" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="c78" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat melihat daftar buku yang sedang dibaca beserta progresnya." vertex="1">
+          <mxGeometry height="48" width="300" x="165" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="c79" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="1238" as="geometry" />
+        </mxCell>
+        <mxCell id="c80" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="1238" as="geometry" />
+        </mxCell>
+        <mxCell id="c81" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="1272" as="geometry" />
+        </mxCell>
+        <mxCell id="c82" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah login." vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="1272" as="geometry" />
+        </mxCell>
+        <mxCell id="c83" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="96" width="125" x="40" y="1306" as="geometry" />
+        </mxCell>
+        <mxCell id="c84" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User membuka menu Sedang Dibaca.&lt;br&gt;2. Sistem menampilkan buku berstatus Sedang Dibaca beserta progress bar.&lt;br&gt;3. User memilih buku untuk melihat detail progres." vertex="1">
+          <mxGeometry height="96" width="300" x="165" y="1306" as="geometry" />
+        </mxCell>
+        <mxCell id="c85" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="48" width="125" x="40" y="1402" as="geometry" />
+        </mxCell>
+        <mxCell id="c86" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="2a. Tidak ada buku yang sedang dibaca -&amp;gt; tampil pesan daftar kosong." vertex="1">
+          <mxGeometry height="48" width="300" x="165" y="1402" as="geometry" />
+        </mxCell>
+        <mxCell id="c87" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="c88" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Daftar buku Sedang Dibaca ditampilkan." vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="c89" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Melihat Riwayat Membaca" vertex="1">
+          <mxGeometry height="40" width="425" x="505" y="1462" as="geometry" />
+        </mxCell>
+        <mxCell id="c90" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="48" width="125" x="505" y="1502" as="geometry" />
+        </mxCell>
+        <mxCell id="c91" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat melihat buku yang sudah selesai dibaca beserta tanggal mulai dan selesai." vertex="1">
+          <mxGeometry height="48" width="300" x="630" y="1502" as="geometry" />
+        </mxCell>
+        <mxCell id="c92" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="1550" as="geometry" />
+        </mxCell>
+        <mxCell id="c93" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="1550" as="geometry" />
+        </mxCell>
+        <mxCell id="c94" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="1584" as="geometry" />
+        </mxCell>
+        <mxCell id="c95" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah login." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="1584" as="geometry" />
+        </mxCell>
+        <mxCell id="c96" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="112" width="125" x="505" y="1618" as="geometry" />
+        </mxCell>
+        <mxCell id="c97" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User membuka menu Riwayat Membaca.&lt;br&gt;2. Sistem menampilkan buku berstatus Selesai beserta tanggal mulai dan selesai.&lt;br&gt;3. User mencari atau memfilter berdasarkan judul, penulis, atau kategori.&lt;br&gt;4. User memilih buku untuk melihat detail." vertex="1">
+          <mxGeometry height="112" width="300" x="630" y="1618" as="geometry" />
+        </mxCell>
+        <mxCell id="c98" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="80" width="125" x="505" y="1730" as="geometry" />
+        </mxCell>
+        <mxCell id="c99" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="2a. Riwayat kosong -&amp;gt; tampil pesan riwayat kosong.&lt;br&gt;3a. Hasil tidak ditemukan -&amp;gt; tampil pesan data tidak ditemukan." vertex="1">
+          <mxGeometry height="80" width="300" x="630" y="1730" as="geometry" />
+        </mxCell>
+        <mxCell id="c100" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="1810" as="geometry" />
+        </mxCell>
+        <mxCell id="c101" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Riwayat buku selesai ditampilkan." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="1810" as="geometry" />
+        </mxCell>
+        <mxCell id="c102" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Menambah Buku" vertex="1">
+          <mxGeometry height="40" width="425" x="40" y="1524" as="geometry" />
+        </mxCell>
+        <mxCell id="c103" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="48" width="125" x="40" y="1564" as="geometry" />
+        </mxCell>
+        <mxCell id="c104" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat menambahkan data buku baru ke koleksi." vertex="1">
+          <mxGeometry height="48" width="300" x="165" y="1564" as="geometry" />
+        </mxCell>
+        <mxCell id="c105" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="1612" as="geometry" />
+        </mxCell>
+        <mxCell id="c106" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="1612" as="geometry" />
+        </mxCell>
+        <mxCell id="c107" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="48" width="125" x="40" y="1646" as="geometry" />
+        </mxCell>
+        <mxCell id="c108" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah login dan berada di menu Koleksi Buku." vertex="1">
+          <mxGeometry height="48" width="300" x="165" y="1646" as="geometry" />
+        </mxCell>
+        <mxCell id="c109" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="112" width="125" x="40" y="1694" as="geometry" />
+        </mxCell>
+        <mxCell id="c110" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User menekan tombol Tambah Buku.&lt;br&gt;2. User mengisi judul, penulis, kategori, dan jumlah halaman.&lt;br&gt;3. Sistem memvalidasi data.&lt;br&gt;4. Sistem menyimpan buku dengan status Belum Dibaca." vertex="1">
+          <mxGeometry height="112" width="300" x="165" y="1694" as="geometry" />
+        </mxCell>
+        <mxCell id="c111" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="96" width="125" x="40" y="1806" as="geometry" />
+        </mxCell>
+        <mxCell id="c112" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="3a. Judul kosong atau jumlah halaman bukan angka lebih dari 0 -&amp;gt; tampil pesan kesalahan dan data tidak disimpan.&lt;br&gt;4a. Penyimpanan gagal -&amp;gt; tampil pesan kesalahan." vertex="1">
+          <mxGeometry height="96" width="300" x="165" y="1806" as="geometry" />
+        </mxCell>
+        <mxCell id="c113" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="1902" as="geometry" />
+        </mxCell>
+        <mxCell id="c114" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Buku baru tersimpan di koleksi." vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="1902" as="geometry" />
+        </mxCell>
+        <mxCell id="c115" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Melihat Detail Buku" vertex="1">
+          <mxGeometry height="40" width="425" x="505" y="1884" as="geometry" />
+        </mxCell>
+        <mxCell id="c116" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="48" width="125" x="505" y="1924" as="geometry" />
+        </mxCell>
+        <mxCell id="c117" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat melihat informasi lengkap satu buku." vertex="1">
+          <mxGeometry height="48" width="300" x="630" y="1924" as="geometry" />
+        </mxCell>
+        <mxCell id="c118" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="1972" as="geometry" />
+        </mxCell>
+        <mxCell id="c119" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="1972" as="geometry" />
+        </mxCell>
+        <mxCell id="c120" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="2006" as="geometry" />
+        </mxCell>
+        <mxCell id="c121" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah login dan buku ada di koleksi." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="2006" as="geometry" />
+        </mxCell>
+        <mxCell id="c122" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="80" width="125" x="505" y="2040" as="geometry" />
+        </mxCell>
+        <mxCell id="c123" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User memilih buku dari daftar.&lt;br&gt;2. Sistem menampilkan judul, penulis, kategori, jumlah halaman, halaman terakhir, progres, status, dan tanggal." vertex="1">
+          <mxGeometry height="80" width="300" x="630" y="2040" as="geometry" />
+        </mxCell>
+        <mxCell id="c124" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="48" width="125" x="505" y="2120" as="geometry" />
+        </mxCell>
+        <mxCell id="c125" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="2a. Buku tidak ditemukan -&amp;gt; tampil pesan dan kembali ke daftar." vertex="1">
+          <mxGeometry height="48" width="300" x="630" y="2120" as="geometry" />
+        </mxCell>
+        <mxCell id="c126" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="2168" as="geometry" />
+        </mxCell>
+        <mxCell id="c127" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Detail buku ditampilkan." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="2168" as="geometry" />
+        </mxCell>
+        <mxCell id="c128" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Mengubah Data Buku" vertex="1">
+          <mxGeometry height="40" width="425" x="40" y="1976" as="geometry" />
+        </mxCell>
+        <mxCell id="c129" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="2016" as="geometry" />
+        </mxCell>
+        <mxCell id="c130" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat memperbarui data buku." vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="2016" as="geometry" />
+        </mxCell>
+        <mxCell id="c131" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="2050" as="geometry" />
+        </mxCell>
+        <mxCell id="c132" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="2050" as="geometry" />
+        </mxCell>
+        <mxCell id="c133" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="2084" as="geometry" />
+        </mxCell>
+        <mxCell id="c134" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah login dan buku ada di koleksi." vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="2084" as="geometry" />
+        </mxCell>
+        <mxCell id="c135" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="96" width="125" x="40" y="2118" as="geometry" />
+        </mxCell>
+        <mxCell id="c136" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User memilih buku lalu menekan tombol Ubah.&lt;br&gt;2. User mengubah data buku.&lt;br&gt;3. Sistem memvalidasi data.&lt;br&gt;4. Sistem menyimpan perubahan." vertex="1">
+          <mxGeometry height="96" width="300" x="165" y="2118" as="geometry" />
+        </mxCell>
+        <mxCell id="c137" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="80" width="125" x="40" y="2214" as="geometry" />
+        </mxCell>
+        <mxCell id="c138" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="3a. Data tidak valid -&amp;gt; tampil pesan kesalahan.&lt;br&gt;3b. Jumlah halaman lebih kecil dari halaman terakhir dibaca -&amp;gt; perubahan ditolak." vertex="1">
+          <mxGeometry height="80" width="300" x="165" y="2214" as="geometry" />
+        </mxCell>
+        <mxCell id="c139" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="2294" as="geometry" />
+        </mxCell>
+        <mxCell id="c140" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Data buku berhasil diperbarui." vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="2294" as="geometry" />
+        </mxCell>
+        <mxCell id="c141" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Menghapus Buku" vertex="1">
+          <mxGeometry height="40" width="425" x="505" y="2242" as="geometry" />
+        </mxCell>
+        <mxCell id="c142" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="2282" as="geometry" />
+        </mxCell>
+        <mxCell id="c143" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat menghapus buku dari koleksi." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="2282" as="geometry" />
+        </mxCell>
+        <mxCell id="c144" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="2316" as="geometry" />
+        </mxCell>
+        <mxCell id="c145" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="2316" as="geometry" />
+        </mxCell>
+        <mxCell id="c146" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="2350" as="geometry" />
+        </mxCell>
+        <mxCell id="c147" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah login dan buku ada di koleksi." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="2350" as="geometry" />
+        </mxCell>
+        <mxCell id="c148" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="96" width="125" x="505" y="2384" as="geometry" />
+        </mxCell>
+        <mxCell id="c149" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User memilih buku lalu menekan tombol Hapus.&lt;br&gt;2. Sistem menampilkan dialog konfirmasi.&lt;br&gt;3. User mengonfirmasi.&lt;br&gt;4. Sistem menghapus data buku." vertex="1">
+          <mxGeometry height="96" width="300" x="630" y="2384" as="geometry" />
+        </mxCell>
+        <mxCell id="c150" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="2480" as="geometry" />
+        </mxCell>
+        <mxCell id="c151" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="3a. User membatalkan -&amp;gt; data tidak berubah." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="2480" as="geometry" />
+        </mxCell>
+        <mxCell id="c152" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="2514" as="geometry" />
+        </mxCell>
+        <mxCell id="c153" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Buku terhapus dari koleksi." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="2514" as="geometry" />
+        </mxCell>
+        <mxCell id="c154" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Mengubah Status Buku" vertex="1">
+          <mxGeometry height="40" width="425" x="40" y="2368" as="geometry" />
+        </mxCell>
+        <mxCell id="c155" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="48" width="125" x="40" y="2408" as="geometry" />
+        </mxCell>
+        <mxCell id="c156" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat mengubah status buku sesuai alur Belum Dibaca, Sedang Dibaca, lalu Selesai." vertex="1">
+          <mxGeometry height="48" width="300" x="165" y="2408" as="geometry" />
+        </mxCell>
+        <mxCell id="c157" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="2456" as="geometry" />
+        </mxCell>
+        <mxCell id="c158" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="2456" as="geometry" />
+        </mxCell>
+        <mxCell id="c159" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="48" width="125" x="40" y="2490" as="geometry" />
+        </mxCell>
+        <mxCell id="c160" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah login dan buku berstatus Belum Dibaca atau Sedang Dibaca." vertex="1">
+          <mxGeometry height="48" width="300" x="165" y="2490" as="geometry" />
+        </mxCell>
+        <mxCell id="c161" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="160" width="125" x="40" y="2538" as="geometry" />
+        </mxCell>
+        <mxCell id="c162" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Memulai membaca:&lt;br&gt;1. User menekan tombol Mulai Membaca.&lt;br&gt;2. Sistem mengubah status menjadi Sedang Dibaca dan mencatat tanggal mulai.&lt;br&gt;Menyelesaikan buku:&lt;br&gt;1. User menekan Tandai Selesai dan mengonfirmasi.&lt;br&gt;2. Sistem mengubah status menjadi Selesai dan mencatat tanggal selesai." vertex="1">
+          <mxGeometry height="160" width="300" x="165" y="2538" as="geometry" />
+        </mxCell>
+        <mxCell id="c163" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="48" width="125" x="40" y="2698" as="geometry" />
+        </mxCell>
+        <mxCell id="c164" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1a. Buku sudah Selesai -&amp;gt; tombol ubah status tidak tersedia." vertex="1">
+          <mxGeometry height="48" width="300" x="165" y="2698" as="geometry" />
+        </mxCell>
+        <mxCell id="c165" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="40" y="2746" as="geometry" />
+        </mxCell>
+        <mxCell id="c166" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Status dan tanggal buku tersimpan." vertex="1">
+          <mxGeometry height="34" width="300" x="165" y="2746" as="geometry" />
+        </mxCell>
+        <mxCell id="c167" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#76608a;strokeColor=#432D57;fontColor=#ffffff;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="Memperbarui Progres Membaca" vertex="1">
+          <mxGeometry height="40" width="425" x="505" y="2588" as="geometry" />
+        </mxCell>
+        <mxCell id="c168" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Tujuan" vertex="1">
+          <mxGeometry height="48" width="125" x="505" y="2628" as="geometry" />
+        </mxCell>
+        <mxCell id="c169" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User dapat memperbarui halaman terakhir yang dibaca dan melihat persentase progres." vertex="1">
+          <mxGeometry height="48" width="300" x="630" y="2628" as="geometry" />
+        </mxCell>
+        <mxCell id="c170" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Aktor" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="2676" as="geometry" />
+        </mxCell>
+        <mxCell id="c171" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User" vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="2676" as="geometry" />
+        </mxCell>
+        <mxCell id="c172" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Prasyarat" vertex="1">
+          <mxGeometry height="48" width="125" x="505" y="2710" as="geometry" />
+        </mxCell>
+        <mxCell id="c173" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="User sudah login dan buku berstatus Sedang Dibaca." vertex="1">
+          <mxGeometry height="48" width="300" x="630" y="2710" as="geometry" />
+        </mxCell>
+        <mxCell id="c174" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Utama" vertex="1">
+          <mxGeometry height="128" width="125" x="505" y="2758" as="geometry" />
+        </mxCell>
+        <mxCell id="c175" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="1. User memilih buku di menu Sedang Dibaca.&lt;br&gt;2. User memasukkan halaman terakhir yang dibaca.&lt;br&gt;3. Sistem memvalidasi dan menghitung persentase progres.&lt;br&gt;4. Sistem menyimpan dan menampilkan progress bar terbaru." vertex="1">
+          <mxGeometry height="128" width="300" x="630" y="2758" as="geometry" />
+        </mxCell>
+        <mxCell id="c176" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Alur Alternatif" vertex="1">
+          <mxGeometry height="80" width="125" x="505" y="2886" as="geometry" />
+        </mxCell>
+        <mxCell id="c177" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="3a. Nilai kosong, negatif, atau melebihi jumlah halaman -&amp;gt; tampil pesan kesalahan.&lt;br&gt;4a. Progres 100% -&amp;gt; sistem menawarkan menandai buku Selesai." vertex="1">
+          <mxGeometry height="80" width="300" x="630" y="2886" as="geometry" />
+        </mxCell>
+        <mxCell id="c178" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontStyle=1;fontSize=13;align=center;verticalAlign=middle;" value="Pasca-Kondisi" vertex="1">
+          <mxGeometry height="34" width="125" x="505" y="2966" as="geometry" />
+        </mxCell>
+        <mxCell id="c179" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#006EAF;fontSize=12;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;" value="Progres buku tersimpan." vertex="1">
+          <mxGeometry height="34" width="300" x="630" y="2966" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
