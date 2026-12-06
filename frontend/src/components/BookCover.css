@@ -45,23 +45,31 @@
 
 /* Sampul default berbasis kategori */
 .book-cover--self-help {
-  background: linear-gradient(145deg, #2563eb, #1e3a8a);
+  background: linear-gradient(145deg, #082054, #0044ff);
 }
 
 .book-cover--fiction {
-  background: linear-gradient(145deg, #b91c1c, #7f1d1d);
+  background: linear-gradient(145deg, #650d0d, #ff0000);
+}
+
+.book-cover--science {
+  background: linear-gradient(145deg, #094945, #00ffee);
 }
 
 .book-cover--history {
-  background: linear-gradient(145deg, #d97706, #b45309);
+  background: linear-gradient(145deg, #5d370c, #ff6f00);
 }
 
 .book-cover--technology {
-  background: linear-gradient(145deg, #7c3aed, #5b21b6);
+  background: linear-gradient(145deg, #2d105f, #6200ff);
+}
+
+.book-cover--business {
+  background: linear-gradient(145deg, #0f530a, #11ff00);
 }
 
 .book-cover--general {
-  background: linear-gradient(145deg, #475569, #1e293b);
+  background: linear-gradient(145deg, #232323, #4c5056);
 }
 
 .book-cover__title {
@@ -92,7 +100,7 @@
   opacity: 0.95;
 }
 
-.book-cover__bookmark svg {
-  width: 100%;
-  height: 100%;
+.book-cover__bookmark img {
+  width: 90%;
+  height: 90%;
 }

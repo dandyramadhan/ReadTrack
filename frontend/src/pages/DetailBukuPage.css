@@ -1,0 +1,138 @@
+.db-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.db-overview-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.db-cover-wrap {
+  flex-shrink: 0;
+}
+
+.db-info-col {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.db-book-title {
+  font-size: 28px;
+  color: var(--text-primary);
+}
+
+.db-book-author {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.db-book-category {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-primary);
+}
+
+.db-action-row {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.db-delete-outline:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.db-update-panel {
+  border: 1.5px solid var(--accent-primary);
+}
+
+.db-stepper-input {
+  width: 96px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.db-pages-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.db-pages-num {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.db-dates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.db-date-label {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.db-date-value {
+  margin-top: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.db-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.db-history-item {
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.db-history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.db-history-note {
+  font-size: 13.5px;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .db-overview-card {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .db-book-title {
+    font-size: 23px;
+  }
+}

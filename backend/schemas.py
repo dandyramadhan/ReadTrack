@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validat
 
 # Status dan kategori mengikuti label yang dipakai pada desain UI_SPEC.
 BookStatus = Literal["Belum Dibaca", "Sedang Dibaca", "Selesai Dibaca"]
-BookCategory = Literal["Self-Help", "Fiction", "History", "Technology", "General"]
+BookCategory = Literal["Self-Help", "Fiction", "Science", "History", "Technology", "Business", "General"]
 
 EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 

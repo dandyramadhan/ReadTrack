@@ -1,0 +1,79 @@
+/* frontend/src/components/QuickGuideModal.css */
+.qg-modal {
+  width: min(780px, 100%);
+  background: var(--bg-canvas);
+  padding: 28px;
+}
+
+.qg-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.qg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.qg-step-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qg-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qg-step-number {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.qg-step-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qg-step-title {
+  font-size: 16.5px;
+  color: var(--text-primary);
+}
+
+.qg-step-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.qg-step-footer {
+  margin-top: 6px;
+}
+
+.qg-step-btn {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 640px) {
+  .qg-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,16 +1,37 @@
-# Python
+# Python & Virtual Environment
+.venv/
 venv/
+env/
+.env
+.env.*
+!.env.example
 __pycache__/
 *.py[cod]
+*$py.class
+.pytest_cache/
+
+# Database SQLite Lokal (mencegah konflik data tes antaranggota tim)
 *.db
+*.sqlite
+*.sqlite3
 
 # React / Node
 frontend/node_modules/
 frontend/dist/
-.env
+frontend/.vite/
+npm-debug.log*
 
-uploads/
+# File Cover Unggahan Lokal (pertahankan foldernya saja)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
 AGENTS.md
 
 design-ref/
 UI_SPEC.md
+
+# Editor & Sistem Operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

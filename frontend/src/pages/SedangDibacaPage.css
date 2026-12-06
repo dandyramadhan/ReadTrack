@@ -1,0 +1,143 @@
+.sd-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sd-book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.sd-book-card.expanded {
+  border: 1.5px solid var(--accent-primary);
+}
+
+.sd-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sd-book-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.sd-cover-slot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.sd-book-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.sd-book-title {
+  font-size: 19px;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.sd-book-author {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.sd-book-submeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.sd-dot {
+  opacity: 0.5;
+}
+
+.sd-card-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sd-inline-form {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sd-inline-error {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 12.5px;
+}
+
+.sd-inline-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sd-page-field-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sd-inline-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sd-page-input {
+  width: 88px;
+  min-height: 38px;
+  padding: 6px 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.sd-note-field-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.sd-note-input {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.sd-empty-state {
+  padding: 40px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}

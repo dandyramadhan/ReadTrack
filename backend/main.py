@@ -63,7 +63,7 @@ CONTENT_TYPE_EXTENSIONS = {
     "image/bmp": ".bmp",
 }
 VALID_STATUSES = {"Belum Dibaca", "Sedang Dibaca", "Selesai Dibaca"}
-VALID_CATEGORIES = {"Self-Help", "Fiction", "History", "Technology", "General"}
+VALID_CATEGORIES = {"Self-Help", "Fiction", "Science", "History", "Technology", "Business", "General"}
 
 # Setiap 500 halaman terbaca menaikkan satu level.
 PAGES_PER_LEVEL = 500
