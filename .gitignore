@@ -25,6 +25,9 @@ npm-debug.log*
 backend/uploads/*
 !backend/uploads/.gitkeep
 
+# Konfigurasi lokal
+app/config/config.php
+
 AGENTS.md
 
 design-ref/
