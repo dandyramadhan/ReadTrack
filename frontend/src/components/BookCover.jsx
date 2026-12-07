@@ -28,11 +28,15 @@ export default function BookCover({
   const sizeClass = SIZE_CLASS[size] || SIZE_CLASS.md;
 
   if (coverImage) {
+    const imageSrc = coverImage.startsWith("http")
+      ? coverImage
+      : `${API_BASE_URL}${coverImage}`;
+
     return (
       <div className={`book-cover book-cover--${sizeClass} book-cover--image`}>
         <img
           className="book-cover__image"
-          src={`${API_BASE_URL}${coverImage}`}
+          src={imageSrc}
           alt={displayTitle}
           loading="lazy"
         />

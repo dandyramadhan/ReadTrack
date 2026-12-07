@@ -1,4 +1,6 @@
-export const API_BASE_URL = 'http://127.0.0.1:8000'
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
+).replace(/\/+$/, '')
 
 function extractErrorMessage(data, response) {
   const detail = data?.detail
@@ -102,6 +104,10 @@ export function getBooks(userId, { search, status, category } = {}) {
 
   const query = params.toString()
   return request(`/books/${userId}${query ? `?${query}` : ''}`)
+}
+
+export function lookupBookByIsbn(isbn) {
+  return request(`/books/isbn/${encodeURIComponent(isbn.trim())}`)
 }
 
 export function createBook(formData) {

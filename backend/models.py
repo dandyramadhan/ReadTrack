@@ -51,6 +51,7 @@ class Book(Base):
     )
     title = Column(String(200), nullable=False)
     author = Column(String(150), nullable=False, default="")
+    isbn = Column(String(20), nullable=True, index=True)
     category = Column(String(50), nullable=False, default="General")
     total_pages = Column(Integer, nullable=False, default=0)
     current_page = Column(Integer, nullable=False, default=0)

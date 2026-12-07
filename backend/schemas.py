@@ -108,6 +108,7 @@ class BookOut(BaseModel):
     total_pages: int
     current_page: int
     status: BookStatus
+    isbn: Optional[str] = None
     cover_image: Optional[str] = None
     start_date: Optional[datetime] = None
     finish_date: Optional[datetime] = None

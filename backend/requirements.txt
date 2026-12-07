@@ -6,3 +6,5 @@ python-multipart
 google-auth
 requests
 python-dotenv
+psycopg2-binary
+cloudinary

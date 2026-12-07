@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { createBook, updateBook } from "../api";
+import { createBook, lookupBookByIsbn, updateBook } from "../api";
 import { VALID_CATEGORIES, resolveCoverUrl } from "../utils/bookHelpers";
 import "./BookModal.css";
 
@@ -12,12 +12,16 @@ export default function BookFormModal({
 }) {
   const isEditMode = Boolean(bookToEdit);
 
+  const [isbn, setIsbn] = useState("");
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [category, setCategory] = useState("Self-Help");
   const [totalPages, setTotalPages] = useState("");
   const [coverFile, setCoverFile] = useState(null);
+  const [coverUrl, setCoverUrl] = useState("");
   const [previewUrl, setPreviewUrl] = useState("");
+  const [lookingUpIsbn, setLookingUpIsbn] = useState(false);
+  const [isbnStatus, setIsbnStatus] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -25,6 +29,7 @@ export default function BookFormModal({
     if (!isOpen) return;
 
     if (bookToEdit) {
+      setIsbn(bookToEdit.isbn || "");
       setTitle(bookToEdit.title || "");
       setAuthor(bookToEdit.author || "");
       setCategory(
@@ -34,15 +39,23 @@ export default function BookFormModal({
       );
       setTotalPages(bookToEdit.total_pages ?? "");
       setCoverFile(null);
+      setCoverUrl(
+        bookToEdit.cover_image?.startsWith("http")
+          ? bookToEdit.cover_image
+          : "",
+      );
       setPreviewUrl(resolveCoverUrl(bookToEdit.cover_image));
     } else {
+      setIsbn("");
       setTitle("");
       setAuthor("");
       setCategory("Self-Help");
       setTotalPages("");
       setCoverFile(null);
+      setCoverUrl("");
       setPreviewUrl("");
     }
+    setIsbnStatus("");
     setError("");
   }, [isOpen, bookToEdit]);
 
@@ -67,6 +80,51 @@ export default function BookFormModal({
 
   if (!isOpen) return null;
 
+  const handleLookupIsbn = async () => {
+    const cleaned = isbn.trim();
+    if (!cleaned) {
+      setError("Masukkan nomor ISBN terlebih dahulu sebelum mencari.");
+      return;
+    }
+
+    setError("");
+    setIsbnStatus("");
+    setLookingUpIsbn(true);
+    try {
+      const data = await lookupBookByIsbn(cleaned);
+      if (data.isbn) setIsbn(data.isbn);
+      if (data.title) setTitle(data.title);
+      if (data.author) setAuthor(data.author);
+      if (data.total_pages && Number(data.total_pages) > 0) {
+        setTotalPages(String(data.total_pages));
+      }
+      if (data.category && VALID_CATEGORIES.includes(data.category)) {
+        setCategory(data.category);
+      }
+      if (data.cover_url) {
+        setCoverFile(null);
+        setCoverUrl(data.cover_url);
+        setPreviewUrl(data.cover_url);
+      }
+
+      const isComplete =
+        Boolean(data.title) &&
+        Boolean(data.author) &&
+        Number(data.total_pages) > 0 &&
+        Boolean(data.cover_url);
+
+      setIsbnStatus(
+        isComplete
+          ? "Data buku lengkap ditemukan dan diisi otomatis."
+          : "Sebagian data ditemukan. Silakan lengkapi kolom yang masih kosong secara manual.",
+      );
+    } catch (err) {
+      setError(err?.message || "Data buku untuk ISBN tersebut tidak ditemukan.");
+    } finally {
+      setLookingUpIsbn(false);
+    }
+  };
+
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -80,11 +138,13 @@ export default function BookFormModal({
 
     setError("");
     setCoverFile(file);
+    setCoverUrl("");
     setPreviewUrl(URL.createObjectURL(file));
   };
 
   const handleReset = () => {
     if (isEditMode && bookToEdit) {
+      setIsbn(bookToEdit.isbn || "");
       setTitle(bookToEdit.title || "");
       setAuthor(bookToEdit.author || "");
       setCategory(
@@ -94,15 +154,23 @@ export default function BookFormModal({
       );
       setTotalPages(bookToEdit.total_pages ?? "");
       setCoverFile(null);
+      setCoverUrl(
+        bookToEdit.cover_image?.startsWith("http")
+          ? bookToEdit.cover_image
+          : "",
+      );
       setPreviewUrl(resolveCoverUrl(bookToEdit.cover_image));
     } else {
+      setIsbn("");
       setTitle("");
       setAuthor("");
       setCategory("Self-Help");
       setTotalPages("");
       setCoverFile(null);
+      setCoverUrl("");
       setPreviewUrl("");
     }
+    setIsbnStatus("");
     setError("");
   };
 
@@ -133,9 +201,12 @@ export default function BookFormModal({
       formData.append("author", author.trim());
       formData.append("category", category);
       formData.append("total_pages", String(pagesNum));
+      formData.append("isbn", isbn.trim());
 
       if (coverFile) {
         formData.append("cover_image", coverFile);
+      } else if (coverUrl) {
+        formData.append("cover_url", coverUrl);
       }
 
       if (isEditMode) {
@@ -191,6 +262,43 @@ export default function BookFormModal({
 
           <form onSubmit={handleSubmit} className="stack" noValidate>
             <div className="bm-grid">
+              <div className="form-group bm-full">
+                <label htmlFor="bf-isbn" className="form-label">
+                  ISBN (Opsional)
+                </label>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <input
+                    id="bf-isbn"
+                    type="text"
+                    className="form-input"
+                    placeholder="Contoh: 9780735211292"
+                    value={isbn}
+                    onChange={(e) => setIsbn(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        handleLookupIsbn();
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="btn-outline"
+                    style={{ whiteSpace: "nowrap" }}
+                    onClick={handleLookupIsbn}
+                    disabled={lookingUpIsbn || submitting}>
+                    {lookingUpIsbn ? "Mencari..." : "Cari ISBN"}
+                  </button>
+                </div>
+                {isbnStatus && (
+                  <p
+                    className="card-subtitle"
+                    style={{ marginTop: 6, color: "#2e7d32" }}>
+                    {isbnStatus}
+                  </p>
+                )}
+              </div>
+
               <div className="form-group">
                 <label htmlFor="bf-title" className="form-label">
                   Judul <span className="text-accent">*</span>

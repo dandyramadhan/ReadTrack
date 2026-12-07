@@ -1,16 +1,25 @@
-"""Konfigurasi koneksi database SQLite untuk ReadTrack."""
+"""Konfigurasi koneksi database (PostgreSQL Neon / SQLite lokal) untuk ReadTrack."""
 
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# Database disimpan sebagai readtrack.db di direktori backend.
-SQLALCHEMY_DATABASE_URL = "sqlite:///./readtrack.db"
+load_dotenv()
 
-# check_same_thread=False diperlukan SQLite agar bisa dipakai oleh beberapa
-# request FastAPI yang berjalan di thread berbeda.
+# Jika DATABASE_URL tidak diset di .env, otomatis fallback ke SQLite lokal.
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./readtrack.db")
+
+if SQLALCHEMY_DATABASE_URL.startswith("postgres://"):
+    SQLALCHEMY_DATABASE_URL = SQLALCHEMY_DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
+is_sqlite = SQLALCHEMY_DATABASE_URL.startswith("sqlite")
+connect_args = {"check_same_thread": False} if is_sqlite else {}
+
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL,
-    connect_args={"check_same_thread": False},
+    connect_args=connect_args,
+    pool_pre_ping=True,
 )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -28,11 +37,7 @@ def get_db():
 
 
 def _migrate_password_hash_nullable() -> None:
-    """Pastikan kolom users.password_hash boleh NULL pada database lama.
-
-    SQLite tidak mendukung ALTER COLUMN, jadi tabel users dibangun ulang
-    hanya ketika kolom lama masih memiliki constraint NOT NULL.
-    """
+    """Pastikan kolom users.password_hash boleh NULL pada database SQLite lama."""
     if engine.dialect.name != "sqlite":
         return
 
@@ -43,7 +48,6 @@ def _migrate_password_hash_nullable() -> None:
         password_col = next(
             (col for col in columns if col[1] == "password_hash"), None
         )
-        # Indeks 3 pada PRAGMA table_info adalah flag NOT NULL.
         if password_col is None or password_col[3] == 0:
             return
 
@@ -78,10 +82,29 @@ def _migrate_password_hash_nullable() -> None:
         raw.close()
 
 
+def _migrate_books_isbn_column() -> None:
+    """Tambahkan kolom books.isbn pada database SQLite lama bila belum ada."""
+    if engine.dialect.name != "sqlite":
+        return
+
+    raw = engine.raw_connection()
+    try:
+        cursor = raw.cursor()
+        columns = cursor.execute("PRAGMA table_info(books)").fetchall()
+        if not columns:
+            return
+        if not any(col[1] == "isbn" for col in columns):
+            cursor.execute("ALTER TABLE books ADD COLUMN isbn VARCHAR(20)")
+            cursor.execute("CREATE INDEX IF NOT EXISTS ix_books_isbn ON books (isbn)")
+            raw.commit()
+    finally:
+        raw.close()
+
+
 def init_db() -> None:
     """Membuat seluruh tabel yang terdaftar pada Base bila belum ada."""
-    # Import di dalam fungsi agar model terdaftar pada Base sebelum create_all.
     import models  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
     _migrate_password_hash_nullable()
+    _migrate_books_isbn_column()

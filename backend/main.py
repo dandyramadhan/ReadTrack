@@ -1,5 +1,6 @@
 """Entry point API ReadTrack (FastAPI + SQLAlchemy + SQLite)."""
 
+import re
 import base64
 import hashlib
 import hmac
@@ -7,6 +8,8 @@ import os
 import secrets
 import time
 import uuid
+import cloudinary.uploader
+import requests
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
@@ -216,6 +219,30 @@ def delete_cover(cover_path: Optional[str]) -> None:
         # Kegagalan menghapus file tidak boleh menggagalkan operasi database.
         pass
 
+def normalize_isbn(raw_isbn: Optional[str]) -> Optional[str]:
+    """Menghapus tanda strip/spasi dari ISBN; mengembalikan None jika kosong."""
+    if not raw_isbn:
+        return None
+    cleaned = re.sub(r"[\s-]+", "", raw_isbn.strip()).upper()
+    return cleaned or None
+
+
+def map_isbn_category(raw_categories: List[str]) -> str:
+    """Memetakan kategori mentah dari Google Books / Open Library ke 7 kategori ReadTrack."""
+    joined = " ".join(raw_categories).lower()
+    if any(k in joined for k in ("fiction", "novel", "fantasy", "romance", "literature", "manga", "comic")):
+        return "Fiction"
+    if any(k in joined for k in ("computer", "programming", "software", "technology", "engineering", "web", "data")):
+        return "Technology"
+    if any(k in joined for k in ("business", "economics", "finance", "management", "marketing", "investing")):
+        return "Business"
+    if any(k in joined for k in ("self-help", "psychology", "personal growth", "motivation", "habits", "productivity")):
+        return "Self-Help"
+    if any(k in joined for k in ("science", "physics", "biology", "chemistry", "mathematics", "astronomy")):
+        return "Science"
+    if any(k in joined for k in ("history", "biography", "historical", "war", "civilization")):
+        return "History"
+    return "General"
 
 # ---------------------------------------------------------------------------
 # Aplikasi FastAPI
@@ -376,6 +403,202 @@ def update_user_profile(
 # ---------------------------------------------------------------------------
 # Manajemen buku
 # ---------------------------------------------------------------------------
+def _extract_google_book(info: dict, clean_isbn: str) -> dict:
+    """Mengubah objek volumeInfo dari Google Books menjadi format respons ReadTrack."""
+    image_links = info.get("imageLinks") or {}
+    cover_url = (
+        image_links.get("thumbnail")
+        or image_links.get("smallThumbnail")
+        or None
+    )
+    if cover_url:
+        if cover_url.startswith("http://"):
+            cover_url = cover_url.replace("http://", "https://", 1)
+        cover_url = cover_url.replace("&edge=curl", "")
+
+    return {
+        "isbn": clean_isbn,
+        "title": (info.get("title") or "").strip(),
+        "author": ", ".join(info.get("authors") or []),
+        "total_pages": info.get("pageCount") or 0,
+        "category": map_isbn_category(info.get("categories") or []),
+        "cover_url": cover_url,
+    }
+
+
+def _merge_book_data(base: dict, incoming: dict) -> dict:
+    """Mengisi field yang masih kosong pada base menggunakan data dari incoming."""
+    if not base["title"] and incoming.get("title"):
+        base["title"] = incoming["title"]
+    if not base["author"] and incoming.get("author"):
+        base["author"] = incoming["author"]
+    if not base["total_pages"] and incoming.get("total_pages"):
+        base["total_pages"] = incoming["total_pages"]
+    if base["category"] == "General" and incoming.get("category") and incoming["category"] != "General":
+        base["category"] = incoming["category"]
+    if not base["cover_url"] and incoming.get("cover_url"):
+        base["cover_url"] = incoming["cover_url"]
+    return base
+
+
+def _is_complete(data: dict) -> bool:
+    return bool(
+        data["title"]
+        and data["author"]
+        and data["total_pages"] > 0
+        and data["cover_url"]
+    )
+
+
+@app.get("/books/isbn/{isbn}")
+def lookup_book_by_isbn(isbn: str):
+    """Mencari dan menggabungkan metadata buku berdasarkan ISBN-10 atau ISBN-13."""
+    clean_isbn = normalize_isbn(isbn)
+    if not clean_isbn or not re.match(r"^(\d{9}[\dX]|\d{13})$", clean_isbn):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Format ISBN tidak valid (harus 10 atau 13 digit)",
+        )
+
+    result = {
+        "isbn": clean_isbn,
+        "title": "",
+        "author": "",
+        "total_pages": 0,
+        "category": "General",
+        "cover_url": None,
+    }
+
+    # 1. Google Books API (pencarian spesifik ISBN)
+    try:
+        gb_res = requests.get(
+            f"https://www.googleapis.com/books/v1/volumes?q=isbn:{clean_isbn}",
+            timeout=8,
+        )
+        if gb_res.status_code == 200:
+            for item in gb_res.json().get("items") or []:
+                _merge_book_data(
+                    result,
+                    _extract_google_book(item.get("volumeInfo") or {}, clean_isbn),
+                )
+                if _is_complete(result):
+                    return result
+    except requests.RequestException:
+        pass
+
+    # 2. Google Books API (pencarian umum dengan verifikasi kecocokan ISBN)
+    if not _is_complete(result):
+        try:
+            gb_broad = requests.get(
+                f"https://www.googleapis.com/books/v1/volumes?q={clean_isbn}&maxResults=5",
+                timeout=8,
+            )
+            if gb_broad.status_code == 200:
+                for item in gb_broad.json().get("items") or []:
+                    info = item.get("volumeInfo") or {}
+                    identifiers = [
+                        normalize_isbn(ident.get("identifier"))
+                        for ident in (info.get("industryIdentifiers") or [])
+                    ]
+                    if clean_isbn in identifiers:
+                        _merge_book_data(result, _extract_google_book(info, clean_isbn))
+                        if _is_complete(result):
+                            return result
+        except requests.RequestException:
+            pass
+
+    # 3. Open Library Books API (melengkapi field yang masih kosong)
+    if not _is_complete(result):
+        try:
+            ol_res = requests.get(
+                f"https://openlibrary.org/api/books?bibkeys=ISBN:{clean_isbn}&format=json&jscmd=data",
+                timeout=8,
+            )
+            if ol_res.status_code == 200:
+                book_data = ol_res.json().get(f"ISBN:{clean_isbn}")
+                if book_data:
+                    authors = [
+                        a.get("name", "")
+                        for a in (book_data.get("authors") or [])
+                        if a.get("name")
+                    ]
+                    subjects = [
+                        s.get("name", "") if isinstance(s, dict) else str(s)
+                        for s in (book_data.get("subjects") or [])
+                    ]
+                    cover_obj = book_data.get("cover") or {}
+                    cover_url = (
+                        cover_obj.get("large")
+                        or cover_obj.get("medium")
+                        or cover_obj.get("small")
+                    )
+                    _merge_book_data(
+                        result,
+                        {
+                            "title": (book_data.get("title") or "").strip(),
+                            "author": ", ".join(authors),
+                            "total_pages": book_data.get("number_of_pages") or 0,
+                            "category": map_isbn_category(subjects),
+                            "cover_url": cover_url,
+                        },
+                    )
+                    if _is_complete(result):
+                        return result
+        except requests.RequestException:
+            pass
+
+    # 4. Open Library Search API
+    if not _is_complete(result):
+        try:
+            ol_search = requests.get(
+                f"https://openlibrary.org/search.json?isbn={clean_isbn}&limit=1",
+                timeout=8,
+            )
+            if ol_search.status_code == 200:
+                docs = ol_search.json().get("docs") or []
+                if docs:
+                    doc = docs[0]
+                    cover_id = doc.get("cover_i")
+                    cover_url = (
+                        f"https://covers.openlibrary.org/b/id/{cover_id}-L.jpg"
+                        if cover_id
+                        else None
+                    )
+                    _merge_book_data(
+                        result,
+                        {
+                            "title": (doc.get("title") or "").strip(),
+                            "author": ", ".join(doc.get("author_name") or []),
+                            "total_pages": doc.get("number_of_pages_median") or 0,
+                            "category": map_isbn_category(doc.get("subject") or []),
+                            "cover_url": cover_url,
+                        },
+                    )
+        except requests.RequestException:
+            pass
+
+    if not result["title"]:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Data buku untuk ISBN tersebut tidak ditemukan",
+        )
+
+    # 5. Cek langsung Open Library Covers API jika cover_url masih kosong
+    if not result["cover_url"]:
+        direct_cover = f"https://covers.openlibrary.org/b/isbn/{clean_isbn}-L.jpg"
+        try:
+            head_res = requests.head(
+                f"{direct_cover}?default=false",
+                timeout=5,
+                allow_redirects=True,
+            )
+            if head_res.status_code == 200:
+                result["cover_url"] = direct_cover
+        except requests.RequestException:
+            pass
+
+    return result
+    
 @app.get("/books/{user_id}", response_model=List[BookOut])
 def list_books(
     user_id: int,
@@ -400,8 +623,13 @@ def list_books(
 
     if search:
         keyword = f"%{search.strip()}%"
+        clean_kw = f"%{search.strip().replace('-', '')}%"
         query = query.filter(
-            or_(Book.title.ilike(keyword), Book.author.ilike(keyword))
+            or_(
+                Book.title.ilike(keyword),
+                Book.author.ilike(keyword),
+                Book.isbn.ilike(clean_kw),
+            )
         )
 
     if book_status is not None:
@@ -413,7 +641,6 @@ def list_books(
     books = query.order_by(Book.id.desc()).all()
     return books
 
-
 @app.post("/books", response_model=BookOut, status_code=status.HTTP_201_CREATED)
 async def create_book(
     user_id: int = Form(...),
@@ -421,6 +648,8 @@ async def create_book(
     total_pages: int = Form(...),
     author: str = Form(default=""),
     category: str = Form(default="General"),
+    isbn: Optional[str] = Form(default=None),
+    cover_url: Optional[str] = Form(default=None),
     cover_image: Optional[UploadFile] = File(default=None),
     db: Session = Depends(get_db),
 ):
@@ -450,12 +679,15 @@ async def create_book(
         )
 
     cover_path = await save_cover(cover_image)
+    if cover_path is None and cover_url and cover_url.strip().startswith("http"):
+        cover_path = cover_url.strip()
 
     book = Book(
         user_id=user_id,
         title=title,
         author=author.strip(),
         category=category,
+        isbn=normalize_isbn(isbn),
         total_pages=total_pages,
         current_page=0,
         status="Belum Dibaca",
@@ -474,6 +706,8 @@ async def update_book(
     author: Optional[str] = Form(default=None),
     category: Optional[str] = Form(default=None),
     total_pages: Optional[int] = Form(default=None),
+    isbn: Optional[str] = Form(default=None),
+    cover_url: Optional[str] = Form(default=None),
     cover_image: Optional[UploadFile] = File(default=None),
     db: Session = Depends(get_db),
 ):
@@ -513,8 +747,14 @@ async def update_book(
             )
         book.total_pages = total_pages
 
+    if isbn is not None:
+        book.isbn = normalize_isbn(isbn)
+
     new_cover = await save_cover(cover_image)
-    if new_cover is not None:
+    if new_cover is None and cover_url and cover_url.strip().startswith("http"):
+        new_cover = cover_url.strip()
+
+    if new_cover is not None and new_cover != book.cover_image:
         old_cover = book.cover_image
         book.cover_image = new_cover
         delete_cover(old_cover)
