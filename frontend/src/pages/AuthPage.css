@@ -217,6 +217,15 @@
   cursor: not-allowed;
 }
 
+.auth-google-privacy {
+  max-width: 380px;
+  margin: 10px auto 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: center;
+}
+
 .auth-switch-text {
   margin: 20px 0 0;
   text-align: center;

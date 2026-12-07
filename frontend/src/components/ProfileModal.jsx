@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { updateUserProfile } from "../api";
+import { changeUserPassword, updateUserProfile } from "../api";
 import "./ProfileModal.css";
 
 function getInitials(name) {
@@ -12,10 +12,98 @@ function getInitials(name) {
     .join("");
 }
 
+function EyeIcon({ open }) {
+  return open ? (
+    <svg
+      viewBox="0 0 24 24"
+      width="19"
+      height="19"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true">
+      <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.75" />
+    </svg>
+  ) : (
+    <svg
+      viewBox="0 0 24 24"
+      width="19"
+      height="19"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true">
+      <path d="M3 3l18 18" />
+      <path d="M10.6 5.7A10.9 10.9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17.6 17.6 0 0 1-3.1 3.9" />
+      <path d="M6.5 6.9A17.4 17.4 0 0 0 2.5 12s3.5 6.5 9.5 6.5a10.6 10.6 0 0 0 4.4-.95" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </svg>
+  );
+}
+
+function PasswordField({
+  id,
+  label,
+  value,
+  onChange,
+  placeholder,
+  autoComplete,
+  visible,
+  onToggle,
+  disabled,
+}) {
+  return (
+    <div className="form-group">
+      <label htmlFor={id} className="form-label">
+        {label}
+      </label>
+      <div className="profile-password-wrapper">
+        <input
+          id={id}
+          type={visible ? "text" : "password"}
+          className="form-input profile-password-input"
+          placeholder={placeholder}
+          value={value}
+          onChange={onChange}
+          autoComplete={autoComplete}
+          disabled={disabled}
+        />
+        <button
+          type="button"
+          className="profile-password-toggle"
+          onClick={onToggle}
+          aria-label={visible ? "Sembunyikan kata sandi" : "Lihat kata sandi"}
+          aria-pressed={visible}
+          title={visible ? "Sembunyikan kata sandi" : "Lihat kata sandi"}
+          disabled={disabled}>
+          <EyeIcon open={visible} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function ProfileModal({ isOpen, onClose, user, onSaved }) {
   const [fullName, setFullName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmNewPassword, setShowConfirmNewPassword] = useState(false);
+  const [passwordLoading, setPasswordLoading] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
+  const [passwordSuccess, setPasswordSuccess] = useState("");
+
+  const isGoogleAccount = user?.auth_provider === "google";
 
   useEffect(() => {
     if (!isOpen) return;
@@ -24,6 +112,20 @@ export default function ProfileModal({ isOpen, onClose, user, onSaved }) {
     setError("");
     setLoading(false);
   }, [isOpen, user?.full_name]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmNewPassword("");
+    setShowCurrentPassword(false);
+    setShowNewPassword(false);
+    setShowConfirmNewPassword(false);
+    setPasswordError("");
+    setPasswordSuccess("");
+    setPasswordLoading(false);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -73,12 +175,71 @@ export default function ProfileModal({ isOpen, onClose, user, onSaved }) {
     }
   };
 
+  const handlePasswordSubmit = async (event) => {
+    event.preventDefault();
+    setPasswordError("");
+    setPasswordSuccess("");
+
+    if (!currentPassword || !newPassword || !confirmNewPassword) {
+      setPasswordError("Semua kolom kata sandi wajib diisi.");
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      setPasswordError("Kata sandi baru minimal terdiri dari 6 karakter.");
+      return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      setPasswordError("Konfirmasi kata sandi baru tidak cocok.");
+      return;
+    }
+
+    if (newPassword === currentPassword) {
+      setPasswordError(
+        "Kata sandi baru tidak boleh sama dengan kata sandi saat ini.",
+      );
+      return;
+    }
+
+    if (!user?.id) {
+      setPasswordError("Data pengguna tidak ditemukan. Silakan login ulang.");
+      return;
+    }
+
+    setPasswordLoading(true);
+    try {
+      const response = await changeUserPassword(
+        user.id,
+        currentPassword,
+        newPassword,
+        confirmNewPassword,
+      );
+
+      setPasswordSuccess(
+        response?.detail || "Kata sandi berhasil diperbarui.",
+      );
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmNewPassword("");
+      setShowCurrentPassword(false);
+      setShowNewPassword(false);
+      setShowConfirmNewPassword(false);
+    } catch (err) {
+      setPasswordError(
+        err?.message || "Gagal mengganti kata sandi. Silakan coba lagi.",
+      );
+    } finally {
+      setPasswordLoading(false);
+    }
+  };
+
   return (
     <div
       className="modal-backdrop"
       role="presentation"
       onClick={(event) => {
-        if (event.target === event.currentTarget && !loading) {
+        if (event.target === event.currentTarget && !loading && !passwordLoading) {
           onClose?.();
         }
       }}>
@@ -99,7 +260,7 @@ export default function ProfileModal({ isOpen, onClose, user, onSaved }) {
             className="profile-modal-close"
             onClick={onClose}
             aria-label="Tutup edit profil"
-            disabled={loading}>
+            disabled={loading || passwordLoading}>
             <svg
               viewBox="0 0 24 24"
               width="18"
@@ -119,7 +280,9 @@ export default function ProfileModal({ isOpen, onClose, user, onSaved }) {
             {initials}
           </div>
           <div className="profile-avatar-copy">
-            <p className="profile-avatar-name">{fullName.trim() || "Nama Kamu"}</p>
+            <p className="profile-avatar-name">
+              {fullName.trim() || "Nama Kamu"}
+            </p>
             <p className="profile-avatar-hint">
               Inisial avatar mengikuti display name kamu.
             </p>
@@ -185,6 +348,115 @@ export default function ProfileModal({ isOpen, onClose, user, onSaved }) {
             </button>
           </div>
         </form>
+
+        <section className="profile-password-section" aria-labelledby="profile-password-title">
+          <div className="profile-section-heading">
+            <h3 id="profile-password-title" className="profile-section-title">
+              Ganti Kata Sandi
+            </h3>
+            <p className="profile-section-desc">
+              Perbarui kata sandi akun email Anda secara berkala agar tetap aman.
+            </p>
+          </div>
+
+          {isGoogleAccount ? (
+            <div className="profile-google-info" role="note">
+              <span className="profile-google-info-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round">
+                  <rect x="4" y="10" width="16" height="10" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+              </span>
+              <div>
+                <p className="profile-google-info-title">
+                  Akun terhubung dengan Google
+                </p>
+                <p className="profile-google-info-text">
+                  Akun ini menggunakan Google untuk masuk. Perubahan kata sandi
+                  dilakukan melalui pengaturan akun Google Anda.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <>
+              {passwordError && (
+                <div className="profile-alert profile-alert-error" role="alert">
+                  {passwordError}
+                </div>
+              )}
+
+              {passwordSuccess && (
+                <div
+                  className="profile-alert profile-alert-success"
+                  role="status">
+                  {passwordSuccess}
+                </div>
+              )}
+
+              <form
+                className="profile-password-form"
+                onSubmit={handlePasswordSubmit}
+                noValidate>
+                <PasswordField
+                  id="profile-current-password"
+                  label="Kata Sandi Saat Ini"
+                  value={currentPassword}
+                  onChange={(event) => setCurrentPassword(event.target.value)}
+                  placeholder="Masukkan kata sandi saat ini"
+                  autoComplete="current-password"
+                  visible={showCurrentPassword}
+                  onToggle={() => setShowCurrentPassword((prev) => !prev)}
+                  disabled={passwordLoading}
+                />
+
+                <PasswordField
+                  id="profile-new-password"
+                  label="Kata Sandi Baru"
+                  value={newPassword}
+                  onChange={(event) => setNewPassword(event.target.value)}
+                  placeholder="Minimal 6 karakter"
+                  autoComplete="new-password"
+                  visible={showNewPassword}
+                  onToggle={() => setShowNewPassword((prev) => !prev)}
+                  disabled={passwordLoading}
+                />
+
+                <PasswordField
+                  id="profile-confirm-password"
+                  label="Konfirmasi Kata Sandi Baru"
+                  value={confirmNewPassword}
+                  onChange={(event) =>
+                    setConfirmNewPassword(event.target.value)
+                  }
+                  placeholder="Ulangi kata sandi baru"
+                  autoComplete="new-password"
+                  visible={showConfirmNewPassword}
+                  onToggle={() => setShowConfirmNewPassword((prev) => !prev)}
+                  disabled={passwordLoading}
+                />
+
+                <div className="profile-password-actions">
+                  <button
+                    type="submit"
+                    className="btn-primary"
+                    disabled={passwordLoading}>
+                    {passwordLoading
+                      ? "Memperbarui..."
+                      : "Perbarui Kata Sandi"}
+                  </button>
+                </div>
+              </form>
+            </>
+          )}
+        </section>
       </div>
     </div>
   );

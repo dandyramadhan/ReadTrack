@@ -79,6 +79,19 @@ export function updateUserProfile(userId, fullName) {
   })
 }
 
+export function changeUserPassword(
+  userId,
+  currentPassword,
+  newPassword,
+  confirmPassword,
+) {
+  return jsonRequest(`/users/${userId}/password`, 'PUT', {
+    current_password: currentPassword,
+    new_password: newPassword,
+    confirm_password: confirmPassword,
+  })
+}
+
 // ---------------------------------------------------------------------------
 // Dashboard
 // ---------------------------------------------------------------------------

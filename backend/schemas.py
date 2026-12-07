@@ -56,12 +56,21 @@ class UserProfileUpdate(BaseModel):
     full_name: str = Field(min_length=1, max_length=100)
 
 
+class PasswordChangeRequest(BaseModel):
+    """Body untuk mengganti kata sandi akun email/password."""
+
+    current_password: str
+    new_password: str
+    confirm_password: Optional[str] = None
+
+
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
     full_name: str
     email: str
+    auth_provider: str = "email"
 
 
 class TokenResponse(BaseModel):

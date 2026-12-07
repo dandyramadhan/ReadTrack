@@ -383,6 +383,12 @@ export default function AuthPage({ onLoginSuccess }) {
           </span>
         </button>
 
+        <p className="auth-google-privacy">
+          Dengan masuk menggunakan Google, ReadTrack hanya membaca nama dan
+          alamat email Anda untuk keperluan autentikasi akun. Kami tidak
+          mengakses data pribadi lainnya.
+        </p>
+
         <p className="auth-switch-text">
           {mode === "login" ? (
             <>

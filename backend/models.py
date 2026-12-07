@@ -32,6 +32,11 @@ class User(Base):
     # Boleh NULL untuk akun yang mendaftar lewat Google (tanpa password lokal).
     password_hash = Column(String(255), nullable=True)
 
+    @property
+    def auth_provider(self) -> str:
+        """Menandai akun Google (tanpa password lokal) vs email/password."""
+        return "google" if not self.password_hash else "email"
+
     books = relationship(
         "Book",
         back_populates="owner",

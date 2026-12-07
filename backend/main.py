@@ -38,6 +38,7 @@ from schemas import (
     BookOut,
     DashboardSummary,
     GoogleAuthRequest,
+    PasswordChangeRequest,
     ProgressUpdate,
     ReadingProgressOut,
     TokenResponse,
@@ -407,6 +408,63 @@ def update_user_profile(
     db.refresh(user)
 
     return UserOut.model_validate(user)
+
+
+@app.put("/users/{user_id}/password")
+def change_user_password(
+    user_id: int,
+    payload: PasswordChangeRequest,
+    db: Session = Depends(get_db),
+):
+    """Mengganti kata sandi akun email/password dengan verifikasi password lama."""
+    user = db.query(User).filter(User.id == user_id).first()
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User tidak ditemukan",
+        )
+
+    if not user.password_hash:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=(
+                "Akun ini terdaftar menggunakan Google. Pengelolaan kata sandi "
+                "dilakukan melalui akun Google Anda."
+            ),
+        )
+
+    if not verify_password(payload.current_password, user.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Kata sandi saat ini tidak sesuai.",
+        )
+
+    if len(payload.new_password) < 6:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Kata sandi baru minimal terdiri dari 6 karakter.",
+        )
+
+    if payload.new_password == payload.current_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Kata sandi baru tidak boleh sama dengan kata sandi saat ini.",
+        )
+
+    if (
+        payload.confirm_password is not None
+        and payload.confirm_password != payload.new_password
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Konfirmasi kata sandi baru tidak cocok.",
+        )
+
+    user.password_hash = hash_password(payload.new_password)
+    db.commit()
+    db.refresh(user)
+
+    return {"detail": "Kata sandi berhasil diperbarui."}
 
 
 # ---------------------------------------------------------------------------
