@@ -234,6 +234,16 @@ export default function AuthPage({ onLoginSuccess }) {
       setGoogleLoading(false);
       setError("Login Google dibatalkan atau gagal. Silakan coba lagi.");
     },
+    onNonOAuthError: (nonOAuthError) => {
+      setGoogleLoading(false);
+      if (nonOAuthError?.type === "popup_failed_to_open") {
+        setError(
+          "Popup Google diblokir oleh browser. Klik ikon pop-up di ujung kanan address bar untuk mengizinkannya, lalu coba lagi.",
+        );
+      } else {
+        setError("Jendela login Google ditutup sebelum proses selesai.");
+      }
+    },
   });
 
   const handleGoogleAuth = () => {
