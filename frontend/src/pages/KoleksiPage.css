@@ -33,6 +33,27 @@
   padding-left: 38px;
 }
 
+.kol-search-clear {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.kol-search-clear:hover {
+  background: #f7f2ea;
+  color: var(--text-primary);
+}
+
 .kol-filter-select {
   width: auto;
   min-width: 165px;
@@ -165,8 +186,125 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .kol-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .kol-search-box {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
+
+  .kol-search-input {
+    padding-right: 38px;
+    min-height: 44px;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  .kol-search-clear {
+    display: inline-flex;
+  }
+
+  /* Kartu buku compact: sampul proporsional + info ringkas */
+  .kol-book-card {
+    padding: 10px;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+
+  .kol-card-body {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .kol-cover-slot {
+    width: 100%;
+  }
+
+  .kol-cover-slot .book-cover,
+  .kol-cover-slot .book-cover--md {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+
+  .kol-book-info {
+    width: 100%;
+    gap: 3px;
+  }
+
+  .kol-book-title {
+    font-size: 13.5px;
+  }
+
+  .kol-book-author {
+    font-size: 11px;
+  }
+
+  .kol-card-footer {
+    padding-top: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .kol-card-footer .badge-belum,
+  .kol-card-footer .badge-sedang,
+  .kol-card-footer .badge-selesai {
+    padding: 3px 7px;
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 399px) {
+  .kol-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .kol-grid {
+    gap: 10px;
+  }
+
+  .kol-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .kol-filter-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+  }
+
+  .kol-search-input {
+    min-height: 44px;
+  }
+
+  .kol-book-card {
+    padding: 16px;
+  }
+
+  .kol-book-title {
+    font-size: 15.5px;
+  }
+
+  .kol-card-footer {
+    flex-wrap: wrap;
+  }
+
+  .kol-page-btn {
+    min-width: 40px;
+    height: 40px;
+  }
+
+  .kol-pagination-bar {
+    justify-content: center;
+    gap: 10px;
   }
 }

@@ -77,8 +77,8 @@ CONTENT_TYPE_EXTENSIONS = {
 VALID_STATUSES = {"Belum Dibaca", "Sedang Dibaca", "Selesai Dibaca"}
 VALID_CATEGORIES = {"Self-Help", "Fiction", "Science", "History", "Technology", "Business", "General"}
 
-# Setiap 500 halaman terbaca menaikkan satu level, maksimal 10 level.
-PAGES_PER_LEVEL = 500
+# Sepuluh level pembaca. Ambang halaman pada READER_LEVELS adalah satu-satunya
+# sumber kebenaran untuk perhitungan level (bukan pembagian tetap per level).
 MAX_READER_LEVEL = 10
 
 # Tabel 10 level pembaca. WAJIB tetap sinkron dengan READER_LEVELS pada
@@ -97,16 +97,33 @@ READER_LEVELS = [
 ]
 
 
+def _to_non_negative_int(value) -> int:
+    """Mengubah nilai halaman (None/string/float) menjadi integer >= 0."""
+    try:
+        numeric = int(value)
+    except (TypeError, ValueError):
+        return 0
+    return max(numeric, 0)
+
+
 def reading_level(total_pages_read: int) -> int:
-    """Menghitung level membaca berdasarkan akumulasi halaman (maksimal 10)."""
-    level = max(total_pages_read, 0) // PAGES_PER_LEVEL + 1
-    return min(level, MAX_READER_LEVEL)
+    """Menghitung level membaca berdasarkan ambang min_pages pada tabel level.
+
+    Memakai tabel READER_LEVELS (bukan pembagian 500 halaman) agar level yang
+    tampil selalu cocok dengan rentang halaman di LevelModal. Nilai kosong
+    dianggap 0 halaman (Level 1).
+    """
+    pages = _to_non_negative_int(total_pages_read)
+    for level_info in reversed(READER_LEVELS):
+        if pages >= level_info["min_pages"]:
+            return level_info["level"]
+    return READER_LEVELS[0]["level"]
 
 
 def reading_level_title(level: int) -> str:
     """Predikat level yang ditampilkan di profil, header, dan dashboard."""
-    index = min(max(level, 1), MAX_READER_LEVEL) - 1
-    return READER_LEVELS[index]["title"]
+    safe_level = min(max(_to_non_negative_int(level), 1), MAX_READER_LEVEL)
+    return READER_LEVELS[safe_level - 1]["title"]
 
 
 def hash_password(password: str) -> str:
@@ -928,13 +945,16 @@ def dashboard(user_id: int, db: Session = Depends(get_db)):
     sedang_dibaca = base_query.filter(Book.status == "Sedang Dibaca").count()
     selesai_dibaca = base_query.filter(Book.status == "Selesai Dibaca").count()
 
-    total_pages_read = (
-        db.query(func.coalesce(func.sum(Book.current_page), 0))
+    # Total halaman dibaca = progres akhir (current_page) per buku unik.
+    # Karena current_page disimpan satu nilai per baris Book, pembaruan
+    # berulang pada buku yang sama tidak menambah hitungan dua kali.
+    total_pages_read = _to_non_negative_int(
+        db.query(
+            func.coalesce(func.sum(func.coalesce(Book.current_page, 0)), 0)
+        )
         .filter(Book.user_id == user_id)
         .scalar()
-        or 0
     )
-    total_pages_read = int(total_pages_read)
 
     books_this_month = base_query.filter(
         Book.status == "Selesai Dibaca",

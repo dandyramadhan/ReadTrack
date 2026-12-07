@@ -12,7 +12,33 @@ import BookFormModal from "./components/BookFormModal";
 import QuickGuideModal from "./components/QuickGuideModal";
 import LevelModal from "./components/LevelModal";
 import ProfileModal from "./components/ProfileModal";
+import MobileHeader from "./components/MobileHeader";
+import BottomNav from "./components/BottomNav";
+import MobileHomePage from "./pages/MobileHomePage";
+import MobileProfilePage from "./pages/MobileProfilePage";
 import "./App.css";
+
+const MOBILE_QUERY = "(max-width: 768px)";
+
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return false;
+    return window.matchMedia(query).matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return undefined;
+
+    const mediaQuery = window.matchMedia(query);
+    const handleChange = (event) => setMatches(event.matches);
+
+    setMatches(mediaQuery.matches);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, [query]);
+
+  return matches;
+}
 
 const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: ICONS.dashboard },
@@ -41,8 +67,16 @@ export default function App() {
   const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
   const [isLevelModalOpen, setIsLevelModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [detailProgressToken, setDetailProgressToken] = useState(0);
+  const isMobile = useMediaQuery(MOBILE_QUERY);
 
   const userId = user?.id;
+
+  useEffect(() => {
+    if (!isMobile && activeTab === "profile") {
+      setActiveTab("dashboard");
+    }
+  }, [isMobile, activeTab]);
 
   const fetchUserData = useCallback(async () => {
     if (!userId) return;
@@ -96,9 +130,22 @@ export default function App() {
     localStorage.setItem("readtrack_user", JSON.stringify(mergedUser));
   };
 
-  const handleOpenBookDetail = (book) => {
+  const handleOpenBookDetail = (book, options = {}) => {
     setSelectedBook(book);
     setActiveTab("detail");
+    if (options.openProgress) {
+      setDetailProgressToken((token) => token + 1);
+    } else {
+      setDetailProgressToken(0);
+    }
+  };
+
+  const handleBottomNavigate = (targetTab) => {
+    if (targetTab === "profile") {
+      setActiveTab("profile");
+      return;
+    }
+    setActiveTab(targetTab);
   };
 
   const handleNavigate = (targetTab) => {
@@ -128,7 +175,9 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      {/* Sidebar Kiri Tetap */}
+      <MobileHeader />
+
+      {/* Sidebar Kiri Tetap (desktop) */}
       <aside className="sidebar">
         <div className="sidebar-brand">
           <img
@@ -229,19 +278,35 @@ export default function App() {
       {/* Konten Utama */}
       <main className="main-content">
         <div className="page-transition" key={activeTab}>
-        {activeTab === "dashboard" && (
-          <DashboardPage
-            user={user}
-            books={books}
-            stats={stats}
-            metrics={metrics}
-            loading={loadingData}
-            onNavigate={handleNavigate}
-            onOpenAddModal={() => setIsAddModalOpen(true)}
-            onSelectBook={handleOpenBookDetail}
-            onOpenLevelModal={() => setIsLevelModalOpen(true)}
-          />
-        )}
+        {activeTab === "dashboard" &&
+          (isMobile ? (
+            <MobileHomePage
+              user={user}
+              books={books}
+              stats={stats}
+              metrics={metrics}
+              loading={loadingData}
+              onNavigate={handleNavigate}
+              onOpenAddModal={() => setIsAddModalOpen(true)}
+              onSelectBook={handleOpenBookDetail}
+              onUpdateProgress={(book) =>
+                handleOpenBookDetail(book, { openProgress: true })
+              }
+              onOpenLevelModal={() => setIsLevelModalOpen(true)}
+            />
+          ) : (
+            <DashboardPage
+              user={user}
+              books={books}
+              stats={stats}
+              metrics={metrics}
+              loading={loadingData}
+              onNavigate={handleNavigate}
+              onOpenAddModal={() => setIsAddModalOpen(true)}
+              onSelectBook={handleOpenBookDetail}
+              onOpenLevelModal={() => setIsLevelModalOpen(true)}
+            />
+          ))}
 
         {activeTab === "collection" && (
           <KoleksiPage
@@ -285,10 +350,27 @@ export default function App() {
             onBack={() => setActiveTab("collection")}
             onBooksChanged={fetchUserData}
             onOpenLevelModal={() => setIsLevelModalOpen(true)}
+            openProgressToken={detailProgressToken}
+          />
+        )}
+
+        {activeTab === "profile" && isMobile && (
+          <MobileProfilePage
+            user={user}
+            stats={stats}
+            metrics={metrics}
+            onSaved={handleProfileUpdated}
+            onLogout={handleLogout}
           />
         )}
         </div>
       </main>
+
+      <BottomNav
+        activeTab={activeTab}
+        onNavigate={handleBottomNavigate}
+        onAdd={() => setIsAddModalOpen(true)}
+      />
 
       {/* Modal Global */}
       <BookFormModal

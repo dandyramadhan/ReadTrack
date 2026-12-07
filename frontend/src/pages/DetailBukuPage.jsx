@@ -21,6 +21,7 @@ export default function DetailBukuPage({
   onBack,
   onBooksChanged,
   onOpenLevelModal,
+  openProgressToken = 0,
 }) {
   const [history, setHistory] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
@@ -91,6 +92,15 @@ export default function DetailBukuPage({
       isMounted = false;
     };
   }, [book?.id]);
+
+  // Aksi cepat "Update Progres" dari Beranda mobile: buka panel progres
+  // ketika token bertambah. Token 0 berarti navigasi biasa (panel tetap tertutup).
+  useEffect(() => {
+    if (openProgressToken > 0 && book?.id) {
+      setIsUpdatingProgress(true);
+      setProgressError("");
+    }
+  }, [openProgressToken, book?.id]);
 
   if (!book) {
     return (
@@ -357,7 +367,7 @@ export default function DetailBukuPage({
               dan menambahkan buku tersebut ke riwayat membaca.
             </div>
 
-            <div className="row" style={{ gap: 10 }}>
+            <div className="row db-progress-actions" style={{ gap: 10 }}>
               <button
                 type="button"
                 className="btn-outline"
@@ -387,6 +397,21 @@ export default function DetailBukuPage({
           <span className="db-pages-num">{currentPage}</span>
           <span className="text-secondary">halaman dari</span>
           <span className="db-pages-num">{totalPages}</span>
+        </div>
+
+        <div className="db-metrics-grid" aria-label="Ringkasan progres buku">
+          <div className="db-metric">
+            <strong>{currentPage}</strong>
+            <span>Halaman Dibaca</span>
+          </div>
+          <div className="db-metric">
+            <strong>{totalPages}</strong>
+            <span>Total Halaman</span>
+          </div>
+          <div className="db-metric">
+            <strong>{percent}%</strong>
+            <span>Persentase Progres</span>
+          </div>
         </div>
 
         <div className="progress-track">

@@ -1,0 +1,26 @@
+{
+  "name": "ReadTrack",
+  "short_name": "ReadTrack",
+  "description": "Aplikasi pencatatan dan monitoring progres membaca buku.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6F0",
+  "theme_color": "#C96A12",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/app-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

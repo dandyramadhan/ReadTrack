@@ -15,8 +15,13 @@ export default function PageHeader({
   primaryAction,
 }) {
   const hasActions = showLevelBadge || secondaryAction || primaryAction;
-  const readerTitle = rankTitle || getReaderRank(level);
-  const levelLabel = `Level ${level ?? 1} • ${readerTitle} • ${formattedPages ?? "0"} Halaman`;
+  const numericLevel = Number(level);
+  const safeLevel =
+    Number.isFinite(numericLevel) && numericLevel >= 1
+      ? Math.min(Math.floor(numericLevel), 10)
+      : 1;
+  const readerTitle = rankTitle || getReaderRank(safeLevel);
+  const levelLabel = `Level ${safeLevel} • ${readerTitle} • ${formattedPages ?? "0"} Halaman`;
 
   return (
     <div className="stack" style={{ marginBottom: 28 }}>

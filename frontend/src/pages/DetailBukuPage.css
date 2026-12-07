@@ -71,6 +71,70 @@
   flex-wrap: wrap;
 }
 
+/* Grid metrik 3 kolom hanya ditampilkan pada mobile */
+.db-metrics-grid {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .db-pages-hero {
+    display: none;
+  }
+
+  .db-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--border-color);
+  }
+
+  .db-metric {
+    min-width: 0;
+    padding: 12px 8px;
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+
+  .db-metric strong {
+    max-width: 100%;
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+
+  .db-metric span {
+    color: var(--text-secondary);
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+
+  .db-update-panel .db-progress-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-top: 4px;
+    padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .db-update-panel .db-progress-actions .btn-primary,
+  .db-update-panel .db-progress-actions .btn-outline {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+}
+
 .db-pages-num {
   font-family: var(--font-serif);
   font-size: 28px;
@@ -134,5 +198,45 @@
 
   .db-book-title {
     font-size: 23px;
+  }
+}
+
+@media (max-width: 480px) {
+  .db-overview-card {
+    gap: 16px;
+  }
+
+  .db-book-title {
+    font-size: 21px;
+  }
+
+  .db-action-row {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .db-action-row .btn-primary,
+  .db-action-row .btn-outline {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .db-dates-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .db-stepper-input {
+    min-height: 44px;
+  }
+
+  .db-pages-num {
+    font-size: 24px;
+  }
+
+  .db-history-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }

@@ -269,4 +269,24 @@
     height: 48px;
     font-size: 16px;
   }
+
+  .profile-password-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .profile-password-input {
+    min-height: 44px;
+  }
+
+  .profile-password-actions .btn-primary {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .profile-modal-footer .btn-primary,
+  .profile-modal-footer .btn-outline {
+    flex: 1;
+    min-height: 44px;
+  }
 }

@@ -56,3 +56,38 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  .bm-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .bm-file-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .bm-preview-img {
+    width: 56px;
+    height: 78px;
+  }
+
+  .bm-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .bm-actions .btn-primary,
+  .bm-actions .btn-outline,
+  .bm-actions .btn-danger {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .bm-file-input {
+    max-width: 100%;
+  }
+}

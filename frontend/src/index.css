@@ -16,6 +16,11 @@
   margin: 0;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
 html {
   min-width: 320px;
   -webkit-text-size-adjust: 100%;
@@ -23,6 +28,7 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -35,6 +41,7 @@ body {
 
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 img,
@@ -139,6 +146,7 @@ p {
 .app-shell {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-canvas);
 }
 
@@ -734,6 +742,172 @@ p {
 
   .page-actions {
     align-items: flex-start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* Navigasi desktop digantikan Bottom Navigation Bar + MobileHeader */
+  .sidebar {
+    display: none;
+  }
+
+  .app-shell {
+    min-height: 100dvh;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .page-actions {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .page-actions .row {
+    width: 100%;
+  }
+
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+    padding-bottom: 76px;
+  }
+
+  /* Modal mobile: muat di layar, bisa di-scroll, aksi utama menempel di bawah */
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-backdrop .modal {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-footer,
+  .bm-actions,
+  .profile-modal-footer,
+  .profile-password-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-top: 16px;
+    padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+  }
+
+  /* Cegah auto-zoom browser mobile saat mengetik */
+  input,
+  select,
+  textarea,
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile (<= 480px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .sidebar {
+    padding: 14px 16px;
+  }
+
+  .sidebar-brand {
+    padding: 0 0 10px;
+    font-size: 20px;
+  }
+
+  .sidebar-link {
+    height: 40px;
+    font-size: 12.5px;
+  }
+
+  .rt-sidebar-bottom {
+    gap: 10px;
+  }
+
+  .rt-profile-meta {
+    max-width: 130px;
+  }
+
+  .rt-profile-name {
+    font-size: 13px;
+  }
+
+  .rt-profile-rank {
+    font-size: 11px;
+  }
+
+  .main-content {
+    padding: 20px 16px 76px;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  /* Modal dasar: muat di layar ponsel dan tetap bisa di-scroll */
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-backdrop .modal {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-footer,
+  .bm-actions,
+  .profile-modal-footer,
+  .profile-password-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .modal-footer .btn-primary,
+  .modal-footer .btn-outline,
+  .modal-footer .btn-danger,
+  .bm-actions .btn-primary,
+  .bm-actions .btn-outline,
+  .bm-actions .btn-danger {
+    min-height: 44px;
+  }
+
+  /* Cegah auto-zoom browser mobile saat mengetik */
+  input,
+  select,
+  textarea,
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 16px;
+  }
+
+  button,
+  .btn-primary,
+  .btn-outline,
+  .btn-danger,
+  .btn-icon {
+    min-height: 40px;
   }
 }
 

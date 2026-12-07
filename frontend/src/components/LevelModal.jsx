@@ -3,11 +3,12 @@ import {
   READER_LEVELS,
   formatLevelRange,
   getLevelProgress,
+  toSafePageCount,
 } from "../utils/bookHelpers";
 import "./LevelModal.css";
 
 export default function LevelModal({ isOpen, onClose, metrics }) {
-  const totalPagesRead = Number(metrics?.totalPagesRead || 0);
+  const totalPagesRead = toSafePageCount(metrics?.totalPagesRead);
   const progress = getLevelProgress(totalPagesRead);
   const totalPagesLabel = totalPagesRead.toLocaleString("id-ID");
 

@@ -1,6 +1,8 @@
 .auth-page {
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
+  overflow-x: hidden;
   background-color: var(--bg-canvas);
   display: flex;
   align-items: center;
@@ -247,12 +249,40 @@
 }
 
 @media (max-width: 480px) {
+  .auth-page {
+    padding: 24px 12px;
+    align-items: flex-start;
+  }
+
   .auth-card {
-    padding: 28px 22px;
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 18px;
     border-radius: 16px;
   }
 
   .auth-title {
     font-size: 23px;
+  }
+
+  .auth-input {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .auth-submit-btn,
+  .auth-google-btn {
+    min-height: 44px;
+  }
+
+  .auth-toggle-pw {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-card {
+    padding: 22px 15px;
   }
 }

@@ -141,3 +141,80 @@
   align-items: center;
   gap: 14px;
 }
+
+@media (max-width: 768px) {
+  .sd-book-card {
+    gap: 14px;
+  }
+
+  .sd-book-main {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sd-book-card {
+    padding: 16px;
+  }
+
+  .sd-card-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .sd-book-main {
+    gap: 12px;
+  }
+
+  .sd-book-title {
+    font-size: 17px;
+  }
+
+  .sd-card-footer {
+    justify-content: stretch;
+  }
+
+  .sd-card-footer .btn-outline {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .sd-inline-form {
+    padding: 12px;
+  }
+
+  .sd-inline-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .sd-page-field-group {
+    justify-content: space-between;
+  }
+
+  .sd-page-input {
+    width: 96px;
+    min-height: 44px;
+  }
+
+  .sd-note-field-group {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .sd-note-input {
+    min-height: 44px;
+  }
+
+  .sd-inline-controls .row {
+    width: 100%;
+  }
+
+  .sd-inline-controls .row .btn-primary,
+  .sd-inline-controls .row .btn-outline {
+    flex: 1;
+    min-height: 44px;
+  }
+}

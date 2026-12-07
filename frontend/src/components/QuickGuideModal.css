@@ -77,3 +77,29 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  .qg-modal {
+    width: 94vw;
+    max-width: 94vw;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 20px 18px;
+  }
+
+  .qg-header {
+    margin-bottom: 16px;
+  }
+
+  .qg-grid {
+    gap: 12px;
+  }
+
+  .qg-step-card {
+    padding: 16px;
+  }
+
+  .qg-step-btn {
+    min-height: 40px;
+  }
+}

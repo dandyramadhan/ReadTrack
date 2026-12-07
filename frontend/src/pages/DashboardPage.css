@@ -243,8 +243,64 @@
   }
 }
 
+@media (max-width: 768px) {
+  .dash-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dash-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dash-bottom-grid > *,
+  .dash-annual-card,
+  .dash-monthly-card,
+  .dash-lastread-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .dash-donut-wrapper,
+  .dash-donut-svg {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 640px) {
   .dash-stats-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dash-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .dash-stat-card {
+    min-height: 96px;
+    padding: 16px 18px;
+  }
+
+  .dash-stat-value {
+    font-size: 28px;
+  }
+
+  .dash-donut-wrapper,
+  .dash-donut-svg {
+    width: 124px;
+    height: 124px;
+  }
+
+  .dash-lastread-title {
+    font-size: 16px;
+  }
+
+  .dash-monthly-badge {
+    width: 72px;
+    height: 72px;
   }
 }

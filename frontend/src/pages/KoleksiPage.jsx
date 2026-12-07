@@ -107,6 +107,15 @@ export default function KoleksiPage({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
+          {searchQuery && (
+            <button
+              type="button"
+              className="kol-search-clear"
+              onClick={() => setSearchQuery("")}
+              aria-label="Hapus pencarian">
+              &times;
+            </button>
+          )}
         </div>
 
         <select
