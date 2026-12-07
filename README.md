@@ -25,10 +25,10 @@ Aplikasi berbasis web untuk mencatat koleksi buku, memantau progres halaman yang
 
 ## 🛠️ Arsitektur & Teknologi
 
-* **Arsitektur Sistem:**
-* **Frontend:** 
-* **Backend:** 
-* **Database:** MySQL
+* **Arsitektur Sistem:** Client-Server
+* **Frontend:** React, JavaScript, HTML, CSS
+* **Backend:** Python & SQLAlchemy ORM 
+* **Database:** PostgreSQL & SQLite
 * **Kolaborasi & Version Control:** Git & GitHub
 
 ---
