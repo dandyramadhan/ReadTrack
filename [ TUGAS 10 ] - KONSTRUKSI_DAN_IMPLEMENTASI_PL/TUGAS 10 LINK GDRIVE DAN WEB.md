@@ -21,9 +21,8 @@ Dokumen ini merupakan informasi pengumpulan **Tugas 10 — Konstruksi dan Implem
 
 ## Link
 
-* **Aplikasi Web Live (Frontend):** https://readtrack-id.vercel.app
-* **Dokumentasi API / Swagger (Backend):** https://readtrack-api.vercel.app/docs
-* **Arsip Source Code & Database SQL (Google Drive):** https://drive.google.com/drive/folders/1DnGDOBvlpVZ54ijB5AZ2OhoeVEcO6_71?usp=sharing
+* **Web (Frontend):** https://readtrack-id.vercel.app
+* **Google Drive (Source Code & Database SQL):** https://drive.google.com/drive/folders/1DnGDOBvlpVZ54ijB5AZ2OhoeVEcO6_71?usp=sharing
 * **Branch Kode Sumber Lengkap (GitHub):** https://github.com/dandyramadhan/ReadTrack/tree/dev
 
 ---
@@ -31,7 +30,7 @@ Dokumen ini merupakan informasi pengumpulan **Tugas 10 — Konstruksi dan Implem
 ## Akun Demo Pengujian
 
 * **Email:** `tester@readtrack.id`
-* **Kata Sandi:** `tester123!`
+* **Kata Sandi:** `tester123`
 
 ---
 
