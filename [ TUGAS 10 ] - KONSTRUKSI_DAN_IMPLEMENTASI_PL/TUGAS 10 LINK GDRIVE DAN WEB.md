@@ -19,16 +19,6 @@ Dokumen ini merupakan informasi pengumpulan **Tugas 10 — Konstruksi dan Implem
 
 ---
 
-## Metode Pengembangan Perangkat Lunak
-
-Pengembangan aplikasi **ReadTrack** disusun berdasarkan kerangka kerja berikut:
-
-* **Metode SDLC Waterfall:**  mencakup *Analisis Kebutuhan*, *Perancangan Sistem & Basis Data* (pemodelan diagram UML), *Konstruksi & Implementasi Kode Program*, serta *Pengujian Perangkat Lunak*.
-* **Pemodelan Berorientasi Objek (*Object-Oriented Analysis and Design* / OOAD):** Perancangan struktur kelas dan relasi entitas (`User`, `Book`, `ReadingLog`) menggunakan standar UML yang diimplementasikan ke dalam model *Object-Relational Mapping* (ORM).
-* **Arsitektur Client–Server Berbasis RESTful API:** Pemisahan antarmuka pengguna (*Frontend* React + Vite) dan layanan pemrosesan data (*Backend* FastAPI + PostgreSQL) melalui pertukaran data JSON yang diamankan dengan JWT dan Google OAuth 2.0.
-
----
-
 ## Link
 
 * **Aplikasi Web Live (Frontend):** https://readtrack-id.vercel.app
@@ -42,3 +32,13 @@ Pengembangan aplikasi **ReadTrack** disusun berdasarkan kerangka kerja berikut:
 
 * **Email:** `tester@readtrack.id`
 * **Kata Sandi:** `tester123!`
+
+---
+
+## Metode Pengembangan Perangkat Lunak
+
+Pengembangan aplikasi **ReadTrack** disusun berdasarkan kerangka kerja berikut:
+
+* **Metode SDLC Waterfall:**  mencakup *Analisis Kebutuhan*, *Perancangan Sistem & Basis Data* (pemodelan diagram UML), *Konstruksi & Implementasi Kode Program*, serta *Pengujian Perangkat Lunak*.
+* **Pemodelan Berorientasi Objek (*Object-Oriented Analysis and Design* / OOAD):** Perancangan struktur kelas dan relasi entitas (`User`, `Book`, `ReadingLog`) menggunakan standar UML yang diimplementasikan ke dalam model *Object-Relational Mapping* (ORM).
+* **Arsitektur Client–Server Berbasis RESTful API:** Pemisahan antarmuka pengguna (*Frontend* React + Vite) dan layanan pemrosesan data (*Backend* FastAPI + PostgreSQL) melalui pertukaran data JSON yang diamankan dengan JWT dan Google OAuth 2.0.
