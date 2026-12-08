@@ -23,7 +23,7 @@ Dokumen ini merupakan informasi pengumpulan **Tugas 10 — Konstruksi dan Implem
 
 * **Web (Frontend):** https://readtrack-id.vercel.app
 * **Google Drive (Source Code & Database SQL):** https://drive.google.com/drive/folders/1DnGDOBvlpVZ54ijB5AZ2OhoeVEcO6_71?usp=sharing
-* **Branch Kode Sumber Lengkap (GitHub):** https://github.com/dandyramadhan/ReadTrack/tree/dev
+* **Branch SOurce Code Lengkap (GitHub):** https://github.com/dandyramadhan/ReadTrack/tree/dev
 
 ---
 
