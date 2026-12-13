@@ -81,6 +81,83 @@ function PasswordField({
   );
 }
 
+function GoogleAuthButton({
+  mode,
+  googleLoading,
+  setGoogleLoading,
+  onError,
+  onResetFeedback,
+  onLoginSuccess,
+}) {
+  const googleLogin = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      onResetFeedback();
+      setGoogleLoading(true);
+      try {
+        const accessToken = tokenResponse?.access_token;
+        if (!accessToken) {
+          throw new Error("Token Google tidak ditemukan.");
+        }
+
+        const userData = await api.loginWithGoogle(accessToken);
+        localStorage.setItem("readtrack_user", JSON.stringify(userData));
+
+        if (onLoginSuccess) {
+          onLoginSuccess(userData);
+        }
+      } catch (err) {
+        onError(
+          err?.message || "Gagal masuk dengan akun Google. Silakan coba lagi.",
+        );
+      } finally {
+        setGoogleLoading(false);
+      }
+    },
+    onError: () => {
+      setGoogleLoading(false);
+      onError("Login Google dibatalkan atau gagal. Silakan coba lagi.");
+    },
+    onNonOAuthError: (nonOAuthError) => {
+      setGoogleLoading(false);
+      if (nonOAuthError?.type === "popup_failed_to_open") {
+        onError(
+          "Popup Google diblokir oleh browser. Klik ikon pop-up di ujung kanan address bar untuk mengizinkannya, lalu coba lagi.",
+        );
+      } else {
+        onError("Jendela login Google ditutup sebelum proses selesai.");
+      }
+    },
+  });
+
+  const handleClick = () => {
+    onResetFeedback();
+    setGoogleLoading(true);
+    googleLogin();
+  };
+
+  return (
+    <button
+      type="button"
+      className="auth-google-btn"
+      onClick={handleClick}
+      disabled={googleLoading}>
+      <img
+        src={googleLogo}
+        alt=""
+        className="rt-icon rt-icon-md"
+        aria-hidden="true"
+      />
+      <span>
+        {googleLoading
+          ? "Menghubungkan ke Google..."
+          : mode === "login"
+            ? "Login with Google"
+            : "Sign up with Google"}
+      </span>
+    </button>
+  );
+}
+
 export default function AuthPage({ onLoginSuccess }) {
   const [mode, setMode] = useState("login"); // 'login' | 'register'
   const [fullName, setFullName] = useState("");
@@ -180,17 +257,13 @@ export default function AuthPage({ onLoginSuccess }) {
           });
         }
 
-        // Registrasi berhasil: jangan auto-login. Kembali ke mode Login,
-        // isi otomatis email, kosongkan password, lalu beri notifikasi.
         setMode("login");
         setEmail(trimmedEmail);
         setPassword("");
         setConfirmPassword("");
         setShowPassword(false);
         setShowConfirmPassword(false);
-        setSuccessMsg(
-          "Registrasi berhasil! Silakan masuk dengan akun Anda.",
-        );
+        setSuccessMsg("Registrasi berhasil! Silakan masuk dengan akun Anda.");
       }
     } catch (err) {
       const detail =
@@ -204,58 +277,6 @@ export default function AuthPage({ onLoginSuccess }) {
     } finally {
       setLoading(false);
     }
-  };
-
-  const googleLogin = useGoogleLogin({
-    onSuccess: async (tokenResponse) => {
-      resetFeedback();
-      setGoogleLoading(true);
-      try {
-        const accessToken = tokenResponse?.access_token;
-        if (!accessToken) {
-          throw new Error("Token Google tidak ditemukan.");
-        }
-
-        const userData = await api.loginWithGoogle(accessToken);
-        localStorage.setItem("readtrack_user", JSON.stringify(userData));
-
-        if (onLoginSuccess) {
-          onLoginSuccess(userData);
-        }
-      } catch (err) {
-        setError(
-          err?.message || "Gagal masuk dengan akun Google. Silakan coba lagi.",
-        );
-      } finally {
-        setGoogleLoading(false);
-      }
-    },
-    onError: () => {
-      setGoogleLoading(false);
-      setError("Login Google dibatalkan atau gagal. Silakan coba lagi.");
-    },
-    onNonOAuthError: (nonOAuthError) => {
-      setGoogleLoading(false);
-      if (nonOAuthError?.type === "popup_failed_to_open") {
-        setError(
-          "Popup Google diblokir oleh browser. Klik ikon pop-up di ujung kanan address bar untuk mengizinkannya, lalu coba lagi.",
-        );
-      } else {
-        setError("Jendela login Google ditutup sebelum proses selesai.");
-      }
-    },
-  });
-
-  const handleGoogleAuth = () => {
-    resetFeedback();
-    if (!GOOGLE_CLIENT_ID) {
-      setError(
-        "Google Client ID belum dikonfigurasi. Atur VITE_GOOGLE_CLIENT_ID terlebih dahulu.",
-      );
-      return;
-    }
-    setGoogleLoading(true);
-    googleLogin();
   };
 
   return (
@@ -363,25 +384,35 @@ export default function AuthPage({ onLoginSuccess }) {
           <span>or</span>
         </div>
 
-        <button
-          type="button"
-          className="auth-google-btn"
-          onClick={handleGoogleAuth}
-          disabled={googleLoading}>
-          <img
-            src={googleLogo}
-            alt=""
-            className="rt-icon rt-icon-md"
-            aria-hidden="true"
+        {GOOGLE_CLIENT_ID ? (
+          <GoogleAuthButton
+            mode={mode}
+            googleLoading={googleLoading}
+            setGoogleLoading={setGoogleLoading}
+            onError={setError}
+            onResetFeedback={resetFeedback}
+            onLoginSuccess={onLoginSuccess}
           />
-          <span>
-            {googleLoading
-              ? "Menghubungkan ke Google..."
-              : mode === "login"
-                ? "Login with Google"
-                : "Sign up with Google"}
-          </span>
-        </button>
+        ) : (
+          <button
+            type="button"
+            className="auth-google-btn"
+            onClick={() =>
+              setError(
+                "Mohon Maaf, Google Client ID belum dikonfigurasi.",
+              )
+            }>
+            <img
+              src={googleLogo}
+              alt=""
+              className="rt-icon rt-icon-md"
+              aria-hidden="true"
+            />
+            <span>
+              {mode === "login" ? "Login with Google" : "Sign up with Google"}
+            </span>
+          </button>
+        )}
 
         <p className="auth-google-privacy">
           Dengan masuk menggunakan Google, ReadTrack hanya membaca nama dan

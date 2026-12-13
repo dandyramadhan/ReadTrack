@@ -47,13 +47,14 @@
 }
 
 .rt-profile-edit-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
   flex-shrink: 0;
   margin-left: auto;
-  color: var(--text-secondary);
   opacity: 0;
-  transition:
-    opacity 0.15s ease,
-    color 0.15s ease;
+  transition: opacity 0.15s ease;
 }
 
 .rt-profile-main:hover .rt-profile-edit-icon,

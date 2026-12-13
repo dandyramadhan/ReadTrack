@@ -16,6 +16,7 @@ import MobileHeader from "./components/MobileHeader";
 import BottomNav from "./components/BottomNav";
 import MobileHomePage from "./pages/MobileHomePage";
 import MobileProfilePage from "./pages/MobileProfilePage";
+import LogoutModal from "./components/LogoutModal";
 import "./App.css";
 
 const MOBILE_QUERY = "(max-width: 768px)";
@@ -67,6 +68,7 @@ export default function App() {
   const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
   const [isLevelModalOpen, setIsLevelModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [detailProgressToken, setDetailProgressToken] = useState(0);
   const isMobile = useMediaQuery(MOBILE_QUERY);
 
@@ -121,6 +123,7 @@ export default function App() {
     setBooks([]);
     setStats(null);
     setSelectedBook(null);
+    setIsLogoutModalOpen(false);
     setActiveTab("dashboard");
   };
 
@@ -208,7 +211,7 @@ export default function App() {
                 <img
                   src={item.icon}
                   alt=""
-                  className="rt-icon rt-icon-md"
+                  className="rt-icon rt-icon-sm"
                   aria-hidden="true"
                 />
                 <span>{item.label}</span>
@@ -235,20 +238,12 @@ export default function App() {
                 </div>
               </div>
 
-              <svg
+              <img
+                src={ICONS.edit}
+                alt=""
                 className="rt-profile-edit-icon"
-                viewBox="0 0 24 24"
-                width="15"
-                height="15"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.9"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true">
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-              </svg>
+                aria-hidden="true"
+              />
             </button>
 
             <button
@@ -263,11 +258,11 @@ export default function App() {
           <button
             type="button"
             className="btn-outline rt-logout-btn"
-            onClick={handleLogout}>
+            onClick={() => setIsLogoutModalOpen(true)}>
             <img
               src={ICONS.logout}
               alt=""
-              className="rt-icon rt-icon-sm"
+              className="rt-icon rt-icon-md"
               aria-hidden="true"
             />
             <span>Logout</span>
@@ -278,91 +273,91 @@ export default function App() {
       {/* Konten Utama */}
       <main className="main-content">
         <div className="page-transition" key={activeTab}>
-        {activeTab === "dashboard" &&
-          (isMobile ? (
-            <MobileHomePage
-              user={user}
+          {activeTab === "dashboard" &&
+            (isMobile ? (
+              <MobileHomePage
+                user={user}
+                books={books}
+                stats={stats}
+                metrics={metrics}
+                loading={loadingData}
+                onNavigate={handleNavigate}
+                onOpenAddModal={() => setIsAddModalOpen(true)}
+                onSelectBook={handleOpenBookDetail}
+                onUpdateProgress={(book) =>
+                  handleOpenBookDetail(book, { openProgress: true })
+                }
+                onOpenLevelModal={() => setIsLevelModalOpen(true)}
+              />
+            ) : (
+              <DashboardPage
+                user={user}
+                books={books}
+                stats={stats}
+                metrics={metrics}
+                loading={loadingData}
+                onNavigate={handleNavigate}
+                onOpenAddModal={() => setIsAddModalOpen(true)}
+                onSelectBook={handleOpenBookDetail}
+                onOpenLevelModal={() => setIsLevelModalOpen(true)}
+              />
+            ))}
+
+          {activeTab === "collection" && (
+            <KoleksiPage
               books={books}
-              stats={stats}
               metrics={metrics}
               loading={loadingData}
-              onNavigate={handleNavigate}
+              onBooksChanged={fetchUserData}
               onOpenAddModal={() => setIsAddModalOpen(true)}
               onSelectBook={handleOpenBookDetail}
-              onUpdateProgress={(book) =>
-                handleOpenBookDetail(book, { openProgress: true })
-              }
               onOpenLevelModal={() => setIsLevelModalOpen(true)}
             />
-          ) : (
-            <DashboardPage
-              user={user}
+          )}
+
+          {activeTab === "reading" && (
+            <SedangDibacaPage
               books={books}
-              stats={stats}
               metrics={metrics}
               loading={loadingData}
+              onBooksChanged={fetchUserData}
               onNavigate={handleNavigate}
-              onOpenAddModal={() => setIsAddModalOpen(true)}
               onSelectBook={handleOpenBookDetail}
               onOpenLevelModal={() => setIsLevelModalOpen(true)}
             />
-          ))}
+          )}
 
-        {activeTab === "collection" && (
-          <KoleksiPage
-            books={books}
-            metrics={metrics}
-            loading={loadingData}
-            onBooksChanged={fetchUserData}
-            onOpenAddModal={() => setIsAddModalOpen(true)}
-            onSelectBook={handleOpenBookDetail}
-            onOpenLevelModal={() => setIsLevelModalOpen(true)}
-          />
-        )}
+          {activeTab === "history" && (
+            <RiwayatPage
+              books={books}
+              metrics={metrics}
+              loading={loadingData}
+              onSelectBook={handleOpenBookDetail}
+              onOpenLevelModal={() => setIsLevelModalOpen(true)}
+            />
+          )}
 
-        {activeTab === "reading" && (
-          <SedangDibacaPage
-            books={books}
-            metrics={metrics}
-            loading={loadingData}
-            onBooksChanged={fetchUserData}
-            onNavigate={handleNavigate}
-            onSelectBook={handleOpenBookDetail}
-            onOpenLevelModal={() => setIsLevelModalOpen(true)}
-          />
-        )}
+          {activeTab === "detail" && (
+            <DetailBukuPage
+              book={selectedBook}
+              books={books}
+              metrics={metrics}
+              onBack={() => setActiveTab("collection")}
+              onBooksChanged={fetchUserData}
+              onOpenLevelModal={() => setIsLevelModalOpen(true)}
+              openProgressToken={detailProgressToken}
+            />
+          )}
 
-        {activeTab === "history" && (
-          <RiwayatPage
-            books={books}
-            metrics={metrics}
-            loading={loadingData}
-            onSelectBook={handleOpenBookDetail}
-            onOpenLevelModal={() => setIsLevelModalOpen(true)}
-          />
-        )}
-
-        {activeTab === "detail" && (
-          <DetailBukuPage
-            book={selectedBook}
-            books={books}
-            metrics={metrics}
-            onBack={() => setActiveTab("collection")}
-            onBooksChanged={fetchUserData}
-            onOpenLevelModal={() => setIsLevelModalOpen(true)}
-            openProgressToken={detailProgressToken}
-          />
-        )}
-
-        {activeTab === "profile" && isMobile && (
-          <MobileProfilePage
-            user={user}
-            stats={stats}
-            metrics={metrics}
-            onSaved={handleProfileUpdated}
-            onLogout={handleLogout}
-          />
-        )}
+          {activeTab === "profile" && isMobile && (
+            <MobileProfilePage
+              user={user}
+              stats={stats}
+              metrics={metrics}
+              onSaved={handleProfileUpdated}
+              onLogout={() => setIsLogoutModalOpen(true)}
+            />
+          )}
         </div>
       </main>
 
@@ -398,6 +393,13 @@ export default function App() {
         onClose={() => setIsProfileModalOpen(false)}
         user={user}
         onSaved={handleProfileUpdated}
+      />
+
+      <LogoutModal
+        isOpen={isLogoutModalOpen}
+        onClose={() => setIsLogoutModalOpen(false)}
+        onConfirm={handleLogout}
+        userName={fullName}
       />
     </div>
   );
