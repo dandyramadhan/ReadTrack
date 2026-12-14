@@ -297,6 +297,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.middleware("http")
+async def add_upload_cache_header(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/uploads/") and response.status_code == 200:
+        response.headers["Cache-Control"] = "public, max-age=86400"
+    return response
+
 app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
 
 
